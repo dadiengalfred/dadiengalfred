@@ -91,7 +91,7 @@ export const experiences: Experience[] = [
     href: "",
     company: "Earn Superteam",
     location: "Remote",
-    period: "Jan 2025 - June 2025",
+    period: "Jan 2025 - Present",
     description: `<strong>Performance Engineering:</strong> Optimized algorithms to reduce Time-to-Interactive (TTI) by <strong>1.5 seconds</strong>, boosting SEO and session duration.
     <br><br>
     <strong>UI/UX Refactor:</strong> Refactored core user dashboards using React best practices, driving a <strong>20% increase</strong> in Daily Active User (DAU) engagement.
