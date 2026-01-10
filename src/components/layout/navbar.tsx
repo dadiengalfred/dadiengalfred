@@ -44,7 +44,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-        ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg dark:shadow-gray-800/50"
+        ? "bg-slate-100/90 dark:bg-gray-900/80 backdrop-blur-md shadow-lg dark:shadow-gray-800/50"
         : "bg-transparent"
         }`}
     >

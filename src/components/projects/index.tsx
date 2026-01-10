@@ -42,7 +42,7 @@ const Projects = () => {
 
     return (
         <>
-            <section id="projects" className="py-20 md:py-32 bg-gradient-to-br from-slate-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950 relative overflow-hidden transition-colors duration-300">
+            <section id="projects" className="py-20 md:py-32 bg-gradient-to-br from-slate-100 via-slate-100 to-indigo-100 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950 relative overflow-hidden transition-colors duration-300">
                 <div className="absolute inset-0 overflow-hidden">
                     <div className="absolute top-1/3 -right-40 w-80 h-80 bg-gradient-to-br from-indigo-400/10 to-purple-400/10 dark:from-indigo-600/20 dark:to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
                     <div className="absolute bottom-1/3 -left-40 w-96 h-96 bg-gradient-to-tr from-blue-400/10 to-cyan-400/10 dark:from-blue-600/20 dark:to-cyan-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>

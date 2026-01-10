@@ -57,7 +57,7 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={raleway.className}>
+            <body className={`${raleway.className} bg-slate-100 dark:bg-gray-900`}>
                 <BookingProvider>
                     {children}
                 </BookingProvider>

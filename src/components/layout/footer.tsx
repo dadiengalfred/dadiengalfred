@@ -32,7 +32,7 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="bg-gradient-to-br from-gray-50 via-white to-indigo-50 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900 text-gray-900 dark:text-white relative overflow-hidden transition-colors duration-300"
+      className="bg-gradient-to-br from-gray-100 via-gray-100 to-indigo-100 dark:from-gray-900 dark:via-slate-800 dark:to-indigo-900 text-gray-900 dark:text-white relative overflow-hidden transition-colors duration-300"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-indigo-400/10 to-purple-400/10 dark:from-indigo-500/10 dark:to-purple-500/10 rounded-full blur-3xl"></div>

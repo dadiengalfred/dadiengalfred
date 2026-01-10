@@ -28,7 +28,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950 pt-[140px] pb-[20px] transition-colors duration-300"
+      className="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-slate-100 via-slate-100 to-indigo-100 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950 pt-[140px] pb-[20px] transition-colors duration-300"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 dark:from-indigo-600/30 dark:to-purple-600/30 rounded-full blur-3xl animate-pulse"></div>
