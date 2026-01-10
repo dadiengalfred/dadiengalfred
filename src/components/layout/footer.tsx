@@ -49,13 +49,22 @@ const Footer = () => {
             <div className="lg:col-span-1">
               <div className="mb-6">
                 <Link href="#home" onClick={(e) => handleSmoothScroll(e, "#home")}>
-                  <Image
-                    src="/logo/logo.png"
-                    alt="Alfred Logo"
-                    width={120}
-                    height={40}
-                    className="h-10 w-auto object-contain"
-                  />
+                  <div className="relative">
+                    <Image
+                      src="/assets/logo-black.png"
+                      alt="Alfred Logo"
+                      width={120}
+                      height={40}
+                      className="h-10 w-auto object-contain dark:hidden"
+                    />
+                    <Image
+                      src="/logo/logo.png"
+                      alt="Alfred Logo"
+                      width={120}
+                      height={40}
+                      className="h-10 w-auto object-contain hidden dark:block"
+                    />
+                  </div>
                 </Link>
               </div>
             </div>

@@ -56,14 +56,24 @@ const Navbar = () => {
               onClick={(e) => handleSmoothScroll(e, "#home", setIsOpen)}
               className="hover:scale-105 transition-transform duration-300 block"
             >
-              <Image
-                src="/logo/logo.png"
-                alt="Alfred Logo"
-                width={120}
-                height={40}
-                priority
-                className="h-10 w-auto object-contain"
-              />
+              <div className="relative">
+                <Image
+                  src="/assets/logo-black.png"
+                  alt="Alfred Logo"
+                  width={120}
+                  height={40}
+                  priority
+                  className="h-10 w-auto object-contain dark:hidden"
+                />
+                <Image
+                  src="/logo/logo.png"
+                  alt="Alfred Logo"
+                  width={120}
+                  height={40}
+                  priority
+                  className="h-10 w-auto object-contain hidden dark:block"
+                />
+              </div>
             </Link>
           </div>
 
