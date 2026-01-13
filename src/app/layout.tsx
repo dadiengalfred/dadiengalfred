@@ -30,10 +30,6 @@ export const metadata: Metadata = {
     alternates: {
         canonical: "https://dadiengalfred.com",
     },
-    icons: {
-        icon: "/assets/favicon.png",
-        apple: "/assets/favicon.png",
-    },
     openGraph: {
         title: "Alfred | Product-Led Software Engineer",
         description: "Founder of Xaiden Labs. I architect scalable software solutions that reduce costs, optimize operational efficiency, and drive real business growth.",
