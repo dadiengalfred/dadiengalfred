@@ -7,6 +7,7 @@ export interface IProject extends Document {
   tags: string[];
   link: string;
   order: number;
+  clicks: number;
   createdAt: Date;
 }
 
@@ -38,6 +39,10 @@ const ProjectSchema: Schema = new Schema(
       default: Date.now,
     },
     order: {
+      type: Number,
+      default: 0,
+    },
+    clicks: {
       type: Number,
       default: 0,
     },

@@ -40,6 +40,18 @@ const Projects = () => {
         setVisibleProjects((prev) => prev + 6);
     };
 
+    const handleProjectClick = (project: Project) => {
+        setSelectedProject(project);
+        // Track click
+        if (project._id) {
+            fetch("/api/analytics/click", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ projectId: project._id }),
+            }).catch(err => console.error("Failed to track click", err));
+        }
+    };
+
     return (
         <>
             <section id="projects" className="py-20 md:py-32 bg-gradient-to-br from-slate-100 via-slate-100 to-indigo-100 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950 relative overflow-hidden transition-colors duration-300">
@@ -71,7 +83,7 @@ const Projects = () => {
                                 {projects.slice(0, visibleProjects).map((project, index) => (
                                     <div
                                         key={project._id}
-                                        onClick={() => setSelectedProject(project)}
+                                        onClick={() => handleProjectClick(project)}
                                         className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 hover:border-indigo-200 dark:hover:border-indigo-800 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 flex flex-col h-full cursor-pointer transform hover:-translate-y-2"
                                         style={{ animationDelay: `${index * 100}ms` }}
                                     >

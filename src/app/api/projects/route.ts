@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Project from "@/models/Project";
+import ActivityLog from "@/models/ActivityLog";
 import { v2 as cloudinary } from "cloudinary";
 
 // Configure Cloudinary
@@ -69,6 +70,13 @@ export async function POST(request: NextRequest) {
       link,
       tags,
       imageUrl: result.secure_url,
+    });
+
+    // Log Activity
+    await ActivityLog.create({
+      action: "Project Created",
+      target: title,
+      meta: { projectId: project._id },
     });
 
     return NextResponse.json({ success: true, data: project }, { status: 201 });

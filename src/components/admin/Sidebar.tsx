@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { LayoutDashboard, FolderKanban, LogOut, ShieldCheck } from "lucide-react";
+import { handleSignOut } from "@/app/actions/auth";
+
+export default function AdminSidebar() {
+    const pathname = usePathname();
+
+    const isActive = (path: string) => pathname === path;
+
+    return (
+        <aside className="w-64 border-r border-white/5 bg-[#0F1115] p-6 flex flex-col hidden md:flex h-screen sticky top-0">
+            <div className="flex items-center gap-2 mb-10">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500"></div>
+                <span className="text-xl font-bold tracking-tight">Xaiden<span className="text-indigo-400">Labs</span></span>
+            </div>
+
+            <nav className="space-y-2 flex-1">
+                <Link
+                    href="/admin/dashboard"
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/dashboard") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
+                        }`}
+                >
+                    <LayoutDashboard size={20} />
+                    <span className="font-medium">Dashboard</span>
+                </Link>
+                <Link
+                    href="/admin/api-security"
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/api-security") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
+                        }`}
+                >
+                    <ShieldCheck size={20} />
+                    <span className="font-medium">API Security</span>
+                </Link>
+                <Link
+                    href="/admin/projects"
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/projects") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
+                        }`}
+                >
+                    <FolderKanban size={20} />
+                    <span className="font-medium">Projects</span>
+                    <span className="ml-auto bg-indigo-500/20 text-indigo-300 text-xs px-2 py-0.5 rounded-full">Admin</span>
+                </Link>
+            </nav>
+
+            <form
+                action={handleSignOut}
+                className="mt-auto"
+            >
+                <button type="submit" className="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-red-400 transition-colors">
+                    <LogOut size={20} />
+                    <span className="font-medium">Logout</span>
+                </button>
+            </form>
+        </aside>
+    );
+}
