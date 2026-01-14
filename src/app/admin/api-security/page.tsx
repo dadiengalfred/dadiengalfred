@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Globe, PlusCircle, AlertOctagon } from "lucide-react";
+import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Globe, PlusCircle, AlertOctagon, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { timeAgo } from "@/utils/time.utils";
 
@@ -10,6 +10,8 @@ export default function ApiSecurityPage() {
         networkData: { ips: [], recentTraffic: [] },
         recentEvents: []
     });
+
+    const [activeModal, setActiveModal] = useState<'ips' | 'traffic' | 'events' | null>(null);
 
     useEffect(() => {
         fetch("/api/admin/security/stats")
@@ -110,14 +112,22 @@ export default function ApiSecurityPage() {
 
             {/* Middle Section: Heatmap & Map */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Heatmap Mockup */}
-                <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6">
+                {/* Heatmap Mockup (Top Active IPs) */}
+                <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 relative">
                     <div className="flex items-center justify-between mb-6">
                         <h3 className="font-semibold text-lg">Top Active IPs</h3>
+                        {stats.networkData.ips.length > 4 && (
+                            <button
+                                onClick={() => setActiveModal('ips')}
+                                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+                            >
+                                View All
+                            </button>
+                        )}
                     </div>
                     <div className="space-y-2">
                         {stats.networkData.ips.length === 0 ? <p className="text-gray-500 text-sm">No specific IP data available yet.</p> :
-                            stats.networkData.ips.map((item: any, i: number) => (
+                            stats.networkData.ips.slice(0, 4).map((item: any, i: number) => (
                                 <div key={i} className="flex gap-2">
                                     <div className="w-32 text-xs text-gray-500 text-right truncate pr-2">
                                         {item.ip}
@@ -131,7 +141,7 @@ export default function ApiSecurityPage() {
                     </div>
                 </div>
 
-                {/* World Map */}
+                {/* World Map / IP Addresses */}
                 <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 relative overflow-hidden flex flex-col">
                     <div className="flex items-center justify-between mb-4 z-10">
                         <h3 className="font-semibold text-lg">IP Addresses</h3>
@@ -147,28 +157,30 @@ export default function ApiSecurityPage() {
 
                         <div className="absolute inset-0 p-4">
                             <div className="text-gray-500 text-sm text-center mt-20">Live Request Map (Last 50 requests)</div>
+                            {/* Dots visualization can remain as is for "visual" effect */}
                             {stats.networkData.recentTraffic.map((log: any, i: number) => (
                                 <div key={i} className="absolute group" style={{
-                                    // Randomize slightly if location matches, or just pile them. 
-                                    // For now, let's just create a list overlay because mapping "London" to X,Y without a library is 200 lines of lookup tables.
-                                    // Or we just display them as a list over the map.
                                     top: `${20 + (i * 5) % 60}%`,
                                     left: `${20 + (i * 7) % 60}%`
                                 }}>
-                                    <div className="relative">
-                                        {/* We actually can't easily map 'London' to coordinates here without a dictionary. 
-                                            So we will just iterate through them in a grid fashion over the map or list them.
-                                            Actually, let's just list the Recent Locations in a readable format over the map area 
-                                            since the user wants "No Mock" and inaccurate dots are worse than no dots.
-                                         */}
-                                    </div>
                                 </div>
                             ))}
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div className="bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/10 max-w-xs max-h-[250px] overflow-y-auto">
-                                    <h4 className="text-xs font-bold text-gray-400 mb-2 uppercase">Recent Traffic Locations</h4>
+                                <div className="bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/10 max-w-xs max-h-[250px] overflow-y-auto w-full pointer-events-auto">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <h4 className="text-xs font-bold text-gray-400 uppercase">Recent Traffic Locations</h4>
+                                        {stats.networkData.recentTraffic.length > 4 && (
+                                            <button
+                                                onClick={() => setActiveModal('traffic')}
+                                                className="text-[10px] text-indigo-400 hover:text-white"
+                                            >
+                                                View All
+                                            </button>
+                                        )}
+                                    </div>
+
                                     {stats.networkData.recentTraffic.length === 0 ? <p className="text-xs text-gray-600">No traffic logs yet.</p> :
-                                        stats.networkData.recentTraffic.map((log: any, idx: number) => (
+                                        stats.networkData.recentTraffic.slice(0, 4).map((log: any, idx: number) => (
                                             <div key={idx} className="flex justify-between gap-4 text-xs py-1 border-b border-white/5 last:border-0">
                                                 <span className="text-indigo-400 truncate">{log.location}</span>
                                                 <span className="text-gray-500 text-[10px]">{timeAgo(log.createdAt)}</span>
@@ -218,7 +230,15 @@ export default function ApiSecurityPage() {
                 <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 lg:col-span-2 overflow-x-auto">
                     <div className="flex items-center justify-between mb-6">
                         <h3 className="font-semibold text-lg">View Results By</h3>
-                        <MoreVertical size={20} className="text-gray-500 cursor-pointer" />
+                        {stats.recentEvents.length > 4 && (
+                            <button
+                                onClick={() => setActiveModal('events')}
+                                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+                            >
+                                View All
+                            </button>
+                        )}
+                        {/* <MoreVertical size={20} className="text-gray-500 cursor-pointer" /> */}
                     </div>
 
                     <table className="w-full text-left text-sm text-gray-400">
@@ -236,7 +256,7 @@ export default function ApiSecurityPage() {
                                 <tr>
                                     <td colSpan={5} className="py-8 text-center text-gray-600">No security events recorded recently.</td>
                                 </tr>
-                            ) : stats.recentEvents.map((row: any, i: number) => (
+                            ) : stats.recentEvents.slice(0, 4).map((row: any, i: number) => (
                                 <tr key={i} className="group hover:bg-white/5 transition-colors">
                                     <td className="py-4 pl-2">
                                         <div className="flex items-center gap-3">
@@ -257,8 +277,8 @@ export default function ApiSecurityPage() {
                                     </td>
                                     <td className="py-4 text-center">
                                         <span className={`inline-block px-2 py-1 rounded text-xs font-bold uppercase ${row.severity === 'critical' || row.severity === 'high' ? 'text-red-400 bg-red-500/10' :
-                                                row.severity === 'medium' ? 'text-orange-400 bg-orange-500/10' :
-                                                    'text-blue-400 bg-blue-500/10'
+                                            row.severity === 'medium' ? 'text-orange-400 bg-orange-500/10' :
+                                                'text-blue-400 bg-blue-500/10'
                                             }`}>
                                             {row.severity}
                                         </span>
@@ -280,6 +300,117 @@ export default function ApiSecurityPage() {
                     </table>
                 </div>
             </div>
+
+            {/* GENERIC MODAL */}
+            {activeModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+                    <div className="bg-[#16181D] w-full max-w-3xl rounded-3xl border border-white/10 shadow-2xl overflow-hidden animate-fade-in-up flex flex-col max-h-[85vh]">
+                        <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+                            <h2 className="text-xl font-bold text-white">
+                                {activeModal === 'ips' && "Top Active IPs"}
+                                {activeModal === 'traffic' && "All Traffic Locations"}
+                                {activeModal === 'events' && "All Security Events"}
+                            </h2>
+                            <button onClick={() => setActiveModal(null)} className="text-gray-400 hover:text-white transition-colors">
+                                <X size={24} />
+                            </button>
+                        </div>
+
+                        <div className="p-6 overflow-y-auto custom-scrollbar flex-1">
+                            {/* CONTENT FOR IPS */}
+                            {activeModal === 'ips' && (
+                                <div className="space-y-2">
+                                    {stats.networkData.ips.map((item: any, i: number) => (
+                                        <div key={i} className="flex gap-4 items-center p-2 border-b border-white/5 last:border-0 hover:bg-white/5 rounded-lg">
+                                            <div className="w-32 text-sm text-gray-400 font-mono">
+                                                {item.ip}
+                                            </div>
+                                            <div className="flex-1 h-8 bg-indigo-500/20 rounded-md overflow-hidden relative">
+                                                <div className="absolute top-0 left-0 h-full bg-indigo-500" style={{ width: `${Math.min(item.count * 10, 100)}%` }}></div>
+                                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white font-bold">{item.count} Req</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* CONTENT FOR TRAFFIC */}
+                            {activeModal === 'traffic' && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {stats.networkData.recentTraffic.map((log: any, idx: number) => (
+                                        <div key={idx} className="flex justify-between gap-4 p-3 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 transition-colors">
+                                            <div className="flex items-center gap-3">
+                                                <Globe size={16} className="text-indigo-400" />
+                                                <span className="text-gray-200 text-sm font-medium">{log.location}</span>
+                                            </div>
+                                            <span className="text-gray-500 text-xs">{timeAgo(log.createdAt)}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* CONTENT FOR EVENTS */}
+                            {activeModal === 'events' && (
+                                <table className="w-full text-left text-sm text-gray-400">
+                                    <thead>
+                                        <tr className="border-b border-white/5 text-xs uppercase tracking-wider text-gray-500">
+                                            <th className="pb-3 pl-2">Event</th>
+                                            <th className="pb-3">Target</th>
+                                            <th className="pb-3 text-center">Severity</th>
+                                            <th className="pb-3">Source IP</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-white/5">
+                                        {stats.recentEvents.map((row: any, i: number) => (
+                                            <tr key={i} className="group hover:bg-white/5 transition-colors">
+                                                <td className="py-4 pl-2">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="p-2 rounded bg-white/5 text-indigo-400">
+                                                            <AlertOctagon size={14} />
+                                                        </div>
+                                                        <div>
+                                                            <div className="text-white font-medium">{row.action}</div>
+                                                            <div className="text-xs">{timeAgo(row.createdAt)}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td className="py-4">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-orange-400 text-xs">LOG</span>
+                                                        <span>{row.target}</span>
+                                                    </div>
+                                                </td>
+                                                <td className="py-4 text-center">
+                                                    <span className={`inline-block px-2 py-1 rounded text-xs font-bold uppercase ${row.severity === 'critical' || row.severity === 'high' ? 'text-red-400 bg-red-500/10' :
+                                                        row.severity === 'medium' ? 'text-orange-400 bg-orange-500/10' :
+                                                            'text-blue-400 bg-blue-500/10'
+                                                        }`}>
+                                                        {row.severity}
+                                                    </span>
+                                                </td>
+                                                <td className="py-4">
+                                                    <div className="flex items-center gap-2">
+                                                        <Globe size={14} />
+                                                        <span>{row.ip || 'Internal'}</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+                        </div>
+                        <div className="p-6 border-t border-white/5 bg-white/5">
+                            <button
+                                onClick={() => setActiveModal(null)}
+                                className="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-medium transition-all"
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

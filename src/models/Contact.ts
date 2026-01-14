@@ -7,6 +7,11 @@ export interface IContact extends Document {
   message: string;
   status: "read" | "unread";
   createdAt: Date;
+  replies?: Array<{
+    sender: "admin" | "user";
+    message: string;
+    createdAt: Date;
+  }>;
 }
 
 const ContactSchema: Schema = new Schema(
@@ -32,11 +37,22 @@ const ContactSchema: Schema = new Schema(
       enum: ["read", "unread"],
       default: "unread",
     },
+    replies: [
+      {
+        sender: { type: String, enum: ["admin", "user"], required: true },
+        message: { type: String, required: true },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
   },
   {
     timestamps: true,
   }
 );
+// Force recompilation
+if (mongoose.models.Contact) {
+  delete mongoose.models.Contact;
+}
 
 const Contact: Model<IContact> =
   mongoose.models.Contact || mongoose.model<IContact>("Contact", ContactSchema);

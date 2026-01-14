@@ -2,11 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { LayoutDashboard, FolderKanban, LogOut, ShieldCheck, CalendarDays, Mail } from "lucide-react";
 import { handleSignOut } from "@/app/actions/auth";
 
 export default function AdminSidebar() {
     const pathname = usePathname();
+    const [unreadCount, setUnreadCount] = useState(0);
+
+    useEffect(() => {
+        const fetchUnread = async () => {
+            try {
+                const res = await fetch("/api/admin/notifications/unread");
+                const data = await res.json();
+                if (data.success) setUnreadCount(data.count);
+            } catch (error) {
+                console.error("Failed to fetch notifications", error);
+            }
+        };
+
+        fetchUnread();
+        // Poll every minute
+        const interval = setInterval(fetchUnread, 60000);
+        return () => clearInterval(interval);
+    }, []);
 
     const isActive = (path: string) => pathname === path;
 
@@ -56,8 +75,20 @@ export default function AdminSidebar() {
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/messages") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
                         }`}
                 >
-                    <Mail size={20} />
+                    <div className="relative">
+                        <Mail size={20} />
+                        {unreadCount > 0 && (
+                            <span className="absolute -top-2 -right-2 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-[10px] text-white font-bold animate-pulse">
+                                {unreadCount}
+                            </span>
+                        )}
+                    </div>
                     <span className="font-medium">Messages</span>
+                    {unreadCount > 0 && (
+                        <span className="ml-auto bg-red-500/10 text-red-400 text-xs px-2 py-0.5 rounded-full font-bold">
+                            {unreadCount} New
+                        </span>
+                    )}
                 </Link>
             </nav>
 

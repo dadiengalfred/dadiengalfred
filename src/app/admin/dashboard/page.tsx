@@ -14,6 +14,7 @@ export default function DashboardPage() {
     });
     const [scanning, setScanning] = useState(false);
     const [scanResults, setScanResults] = useState<any>(null);
+    const [viewAllModal, setViewAllModal] = useState<'activity' | null>(null);
 
     const handleScan = async () => {
         setScanning(true);
@@ -106,10 +107,20 @@ export default function DashboardPage() {
 
             {/* Recent Activity & Quick Actions */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 bg-[#16181D] border border-white/5 rounded-2xl p-6">
-                    <h3 className="font-semibold text-lg mb-6">Recent Activity</h3>
+                <div className="lg:col-span-2 bg-[#16181D] border border-white/5 rounded-2xl p-6 relative">
+                    <div className="flex items-center justify-between mb-6">
+                        <h3 className="font-semibold text-lg">Recent Activity</h3>
+                        {stats.recentActivity.length > 4 && (
+                            <button
+                                onClick={() => setViewAllModal('activity')}
+                                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+                            >
+                                View All
+                            </button>
+                        )}
+                    </div>
                     <div className="space-y-6">
-                        {stats.recentActivity.length > 0 ? stats.recentActivity.map((item: any, i: number) => (
+                        {stats.recentActivity.length > 0 ? stats.recentActivity.slice(0, 4).map((item: any, i: number) => (
                             <div key={i} className="flex items-center gap-4">
                                 <div className={`w-10 h-10 rounded-full flex items-center justify-center bg-indigo-500/10 text-indigo-400`}>
                                     <Pencil size={18} />
@@ -173,7 +184,7 @@ export default function DashboardPage() {
                                 <X size={24} />
                             </button>
                         </div>
-                        <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                        <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto custom-scrollbar">
                             {scanResults.results.map((result: any, i: number) => (
                                 <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
                                     <div className="mt-1">
@@ -201,6 +212,42 @@ export default function DashboardPage() {
                                 className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium transition-all"
                             >
                                 Close Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* General View More Modal */}
+            {viewAllModal === 'activity' && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+                    <div className="bg-[#16181D] w-full max-w-2xl rounded-3xl border border-white/10 shadow-2xl overflow-hidden animate-fade-in-up">
+                        <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+                            <h2 className="text-xl font-bold text-white">All Recent Activity</h2>
+                            <button onClick={() => setViewAllModal(null)} className="text-gray-400 hover:text-white transition-colors">
+                                <X size={24} />
+                            </button>
+                        </div>
+                        <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                            {stats.recentActivity.map((item: any, i: number) => (
+                                <div key={i} className="flex items-center gap-4 p-3 hover:bg-white/5 rounded-xl transition-colors">
+                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center bg-indigo-500/10 text-indigo-400`}>
+                                        <Pencil size={18} />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h4 className="text-sm font-medium text-white">{item.action}</h4>
+                                        <p className="text-xs text-gray-500">{item.target}</p>
+                                    </div>
+                                    <span className="text-xs text-gray-500 whitespace-nowrap">{timeAgo(item.createdAt)}</span>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="p-6 border-t border-white/5 bg-white/5">
+                            <button
+                                onClick={() => setViewAllModal(null)}
+                                className="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-medium transition-all"
+                            >
+                                Close
                             </button>
                         </div>
                     </div>
