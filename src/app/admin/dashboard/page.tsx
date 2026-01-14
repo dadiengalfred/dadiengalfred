@@ -147,12 +147,12 @@ export default function DashboardPage() {
                                 {scanning ? "Scanning System..." : "Run Security Scan"}
                             </span>
                         </button>
-                        <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-left group">
+                        <Link href="/" target="_blank" className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-left group">
                             <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg group-hover:bg-emerald-500 group-hover:text-white transition-colors">
                                 <Globe size={18} />
                             </div>
                             <span className="text-sm font-medium text-gray-300 group-hover:text-white">View Live Site</span>
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -187,8 +187,8 @@ export default function DashboardPage() {
                                         <p className="text-xs text-gray-400">{result.message}</p>
                                     </div>
                                     <span className={`ml-auto text-xs font-bold px-2 py-1 rounded bg-black/20 ${result.status === "PASS" ? "text-emerald-400" :
-                                            result.status === "FAIL" ? "text-red-400" :
-                                                result.status === "WARN" ? "text-amber-400" : "text-blue-400"
+                                        result.status === "FAIL" ? "text-red-400" :
+                                            result.status === "WARN" ? "text-amber-400" : "text-blue-400"
                                         }`}>
                                         {result.status}
                                     </span>

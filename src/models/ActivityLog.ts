@@ -4,6 +4,10 @@ export interface IActivityLog extends Document {
   action: string; // e.g., "Project Created", "Login", "Security Alert"
   target: string; // e.g., "E-Commerce Dashboard", "Alfred"
   meta?: any;
+  ip?: string;
+  location?: string;
+  type?: string; // "security", "threat", "traffic", "general"
+  severity?: string; // "critical", "high", "medium", "low", "info"
   createdAt: Date;
 }
 
@@ -19,6 +23,24 @@ const ActivityLogSchema: Schema = new Schema(
     },
     meta: {
       type: Schema.Types.Mixed,
+    },
+    ip: {
+      type: String,
+      index: true,
+    },
+    location: {
+      type: String,
+    },
+    type: {
+      type: String,
+      enum: ["security", "threat", "traffic", "general"],
+      default: "general",
+      index: true,
+    },
+    severity: {
+      type: String,
+      enum: ["critical", "high", "medium", "low", "info"],
+      default: "info",
     },
   },
   {

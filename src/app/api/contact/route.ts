@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import dbConnect from "@/lib/db";
+import Contact from "@/models/Contact";
 
 export async function POST(req: Request) {
   try {
@@ -11,6 +13,17 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    // Save to Database
+    await dbConnect();
+    await Contact.create({
+      name,
+      email,
+      subject,
+      message,
+      status: "unread",
+      createdAt: new Date(),
+    });
 
     const transporter = nodemailer.createTransport({
       service: "gmail",

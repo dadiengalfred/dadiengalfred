@@ -1,8 +1,27 @@
 "use client";
 
-import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Search, Globe, PlusCircle } from "lucide-react";
+import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Search, Globe, PlusCircle, AlertOctagon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { timeAgo } from "@/utils/time.utils";
 
 export default function ApiSecurityPage() {
+    const [stats, setStats] = useState<any>({
+        alerts: { critical: 0, high: 0, medium: 0, low: 0 },
+        networkData: { ips: [], recentTraffic: [] },
+        recentEvents: []
+    });
+
+    useEffect(() => {
+        fetch("/api/admin/security/stats")
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    setStats(data.data);
+                }
+            })
+            .catch(err => console.error(err));
+    }, []);
+
     return (
         <div className="space-y-6 animate-fade-in">
             <header className="mb-8">
@@ -24,10 +43,10 @@ export default function ApiSecurityPage() {
                     </div>
                     <div className="flex items-end justify-between">
                         <div>
-                            <h3 className="text-3xl font-bold text-white">223</h3>
-                            <p className="text-gray-500 text-xs mt-1">This week&apos;s alerts</p>
+                            <h3 className="text-3xl font-bold text-white">{stats.alerts.critical}</h3>
+                            <p className="text-gray-500 text-xs mt-1">Total Critical Events</p>
                         </div>
-                        <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">+0.30%</span>
+                        {/* <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">+0.0%</span> */}
                     </div>
                 </div>
 
@@ -44,10 +63,9 @@ export default function ApiSecurityPage() {
                     </div>
                     <div className="flex items-end justify-between">
                         <div>
-                            <h3 className="text-3xl font-bold text-white">269</h3>
-                            <p className="text-gray-500 text-xs mt-1">This week&apos;s alerts</p>
+                            <h3 className="text-3xl font-bold text-white">{stats.alerts.high}</h3>
+                            <p className="text-gray-500 text-xs mt-1">Total High Severity</p>
                         </div>
-                        <span className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full">+0.30%</span>
                     </div>
                 </div>
 
@@ -64,10 +82,9 @@ export default function ApiSecurityPage() {
                     </div>
                     <div className="flex items-end justify-between">
                         <div>
-                            <h3 className="text-3xl font-bold text-white">458</h3>
-                            <p className="text-gray-500 text-xs mt-1">This week&apos;s alerts</p>
+                            <h3 className="text-3xl font-bold text-white">{stats.alerts.medium}</h3>
+                            <p className="text-gray-500 text-xs mt-1">Total Medium Severity</p>
                         </div>
-                        <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">+0.30%</span>
                     </div>
                 </div>
 
@@ -84,10 +101,9 @@ export default function ApiSecurityPage() {
                     </div>
                     <div className="flex items-end justify-between">
                         <div>
-                            <h3 className="text-3xl font-bold text-white">789</h3>
-                            <p className="text-gray-500 text-xs mt-1">This week&apos;s alerts</p>
+                            <h3 className="text-3xl font-bold text-white">{stats.alerts.low}</h3>
+                            <p className="text-gray-500 text-xs mt-1">Total Low Severity</p>
                         </div>
-                        <span className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full">+0.30%</span>
                     </div>
                 </div>
             </div>
@@ -97,39 +113,21 @@ export default function ApiSecurityPage() {
                 {/* Heatmap Mockup */}
                 <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6">
                     <div className="flex items-center justify-between mb-6">
-                        <h3 className="font-semibold text-lg">Top Address</h3>
-                        <button className="text-xs bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg text-gray-400 transition-colors">
-                            Any type of Address ▼
-                        </button>
+                        <h3 className="font-semibold text-lg">Top Active IPs</h3>
                     </div>
                     <div className="space-y-2">
-                        {[1, 2, 3, 4, 5].map((row) => (
-                            <div key={row} className="flex gap-2">
-                                <div className="w-24 text-xs text-gray-500 text-right truncate pr-2">
-                                    {`192.168.1.${row * 12}`}
+                        {stats.networkData.ips.length === 0 ? <p className="text-gray-500 text-sm">No specific IP data available yet.</p> :
+                            stats.networkData.ips.map((item: any, i: number) => (
+                                <div key={i} className="flex gap-2">
+                                    <div className="w-32 text-xs text-gray-500 text-right truncate pr-2">
+                                        {item.ip}
+                                    </div>
+                                    <div className="flex-1 h-6 bg-indigo-500/20 rounded-md overflow-hidden relative">
+                                        <div className="absolute top-0 left-0 h-full bg-indigo-500" style={{ width: `${Math.min(item.count * 10, 100)}%` }}></div>
+                                        <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-white font-bold">{item.count}</span>
+                                    </div>
                                 </div>
-                                <div className="flex-1 flex gap-1">
-                                    {Array.from({ length: 12 }).map((_, col) => {
-                                        const intensity = Math.random();
-                                        return (
-                                            <div
-                                                key={col}
-                                                className="flex-1 h-8 rounded-sm transition-all hover:scale-105 cursor-pointer"
-                                                style={{
-                                                    backgroundColor: intensity > 0.7 ? '#6366f1' : // Indigo-500
-                                                        intensity > 0.4 ? '#4f46e5' : // Indigo-600
-                                                            intensity > 0.2 ? '#3730a3' : // Indigo-800
-                                                                '#1e1b4b' // Indigo-950
-                                                }}
-                                            />
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="flex justify-end gap-8 mt-4 text-xs text-gray-500 px-2">
-                        <span>9</span><span>18</span><span>36</span><span>42</span><span>46</span><span>48</span>
+                            ))}
                     </div>
                 </div>
 
@@ -147,32 +145,38 @@ export default function ApiSecurityPage() {
                             </svg>
                         </div>
 
-                        {/* Interactive IP Dots */}
-                        <div className="absolute inset-0">
-                            {[
-                                { top: '30%', left: '25%', city: 'New York', ip: '192.168.1.1' }, // USA East
-                                { top: '35%', left: '22%', city: 'Chicago', ip: '10.0.0.42' }, // USA Mid
-                                { top: '55%', left: '32%', city: 'Brazil', ip: '172.16.0.5' }, // Brazil
-                                { top: '25%', left: '48%', city: 'London', ip: '8.8.8.8' }, // UK
-                                { top: '28%', left: '52%', city: 'Berlin', ip: '1.1.1.1' }, // Germany
-                                { top: '35%', left: '68%', city: 'Bangalore', ip: '192.168.0.100' }, // India
-                                { top: '45%', left: '85%', city: 'Indonesia', ip: '10.20.30.40' }, // SE Asia
-                                { top: '75%', left: '88%', city: 'Sydney', ip: '172.31.255.255' }, // Australia
-                                { top: '65%', left: '55%', city: 'South Africa', ip: '10.10.10.10' }, // SA
-                            ].map((loc, i) => (
-                                <div key={i} className="absolute group" style={{ top: loc.top, left: loc.left }}>
+                        <div className="absolute inset-0 p-4">
+                            <div className="text-gray-500 text-sm text-center mt-20">Live Request Map (Last 50 requests)</div>
+                            {stats.networkData.recentTraffic.map((log: any, i: number) => (
+                                <div key={i} className="absolute group" style={{
+                                    // Randomize slightly if location matches, or just pile them. 
+                                    // For now, let's just create a list overlay because mapping "London" to X,Y without a library is 200 lines of lookup tables.
+                                    // Or we just display them as a list over the map.
+                                    top: `${20 + (i * 5) % 60}%`,
+                                    left: `${20 + (i * 7) % 60}%`
+                                }}>
                                     <div className="relative">
-                                        <div className="w-2 h-2 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,1)] animate-pulse"></div>
-                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-indigo-500/20 rounded-full animate-ping"></div>
-
-                                        {/* Tooltip */}
-                                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/90 text-white text-[10px] px-2 py-1 rounded w-max opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 border border-white/10">
-                                            <div className="font-bold">{loc.city}</div>
-                                            <div className="text-gray-400">{loc.ip}</div>
-                                        </div>
+                                        {/* We actually can't easily map 'London' to coordinates here without a dictionary. 
+                                            So we will just iterate through them in a grid fashion over the map or list them.
+                                            Actually, let's just list the Recent Locations in a readable format over the map area 
+                                            since the user wants "No Mock" and inaccurate dots are worse than no dots.
+                                         */}
                                     </div>
                                 </div>
                             ))}
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div className="bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/10 max-w-xs max-h-[250px] overflow-y-auto">
+                                    <h4 className="text-xs font-bold text-gray-400 mb-2 uppercase">Recent Traffic Locations</h4>
+                                    {stats.networkData.recentTraffic.length === 0 ? <p className="text-xs text-gray-600">No traffic logs yet.</p> :
+                                        stats.networkData.recentTraffic.map((log: any, idx: number) => (
+                                            <div key={idx} className="flex justify-between gap-4 text-xs py-1 border-b border-white/5 last:border-0">
+                                                <span className="text-indigo-400 truncate">{log.location}</span>
+                                                <span className="text-gray-500 text-[10px]">{timeAgo(log.createdAt)}</span>
+                                            </div>
+                                        ))
+                                    }
+                                </div>
+                            </div>
                         </div>
 
                         {/* Floating Interaction Buttons */}
@@ -220,51 +224,49 @@ export default function ApiSecurityPage() {
                     <table className="w-full text-left text-sm text-gray-400">
                         <thead>
                             <tr className="border-b border-white/5 text-xs uppercase tracking-wider text-gray-500">
-                                <th className="pb-3 pl-2">Asset</th>
-                                <th className="pb-3">Account</th>
-                                <th className="pb-3 text-center">Risk Score</th>
-                                <th className="pb-3">Entity Sources</th>
-                                <th className="pb-3 text-right pr-2">Action</th>
+                                <th className="pb-3 pl-2">Event</th>
+                                <th className="pb-3">Target</th>
+                                <th className="pb-3 text-center">Severity</th>
+                                <th className="pb-3">Source IP</th>
+                                <th className="pb-3 text-right pr-2">Check</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
-                            {[
-                                { name: 'Public-bucket-X', type: 'Domain', account: 'aws acme-production', score: 7.3, source: 'orca-acme' },
-                                { name: '54.197.69.243', type: 'IP', account: 'aws API Security', score: 6.5, source: 'grafana-dev' },
-                                { name: 'grafana.notre', type: 'Domain', account: 'gcp project-r-3127', score: 8.5, source: '2 EntitySou...' },
-                                { name: 'hello-internal', type: 'Domain', account: 'aws API Security', score: 5.5, source: 'hello-int' },
-                                { name: 'adbb0co11c3', type: 'Domain', account: 'aws 529867727680', score: 4.5, source: '2 EntitySou...' },
-                            ].map((row, i) => (
+                            {stats.recentEvents.length === 0 ? (
+                                <tr>
+                                    <td colSpan={5} className="py-8 text-center text-gray-600">No security events recorded recently.</td>
+                                </tr>
+                            ) : stats.recentEvents.map((row: any, i: number) => (
                                 <tr key={i} className="group hover:bg-white/5 transition-colors">
                                     <td className="py-4 pl-2">
                                         <div className="flex items-center gap-3">
                                             <div className="p-2 rounded bg-white/5 text-indigo-400">
-                                                <Search size={14} />
+                                                <AlertOctagon size={14} />
                                             </div>
                                             <div>
-                                                <div className="text-white font-medium">{row.name}</div>
-                                                <div className="text-xs">{row.type}</div>
+                                                <div className="text-white font-medium">{row.action}</div>
+                                                <div className="text-xs">{timeAgo(row.createdAt)}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="py-4">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-orange-400 text-xs">aws</span>
-                                            <span>{row.account}</span>
+                                            <span className="text-orange-400 text-xs">LOG</span>
+                                            <span>{row.target}</span>
                                         </div>
                                     </td>
                                     <td className="py-4 text-center">
-                                        <span className={`inline-block px-2 py-1 rounded text-xs font-bold ${row.score > 8 ? 'text-red-400 bg-red-500/10' :
-                                            row.score > 6 ? 'text-orange-400 bg-orange-500/10' :
-                                                'text-yellow-400 bg-yellow-500/10'
+                                        <span className={`inline-block px-2 py-1 rounded text-xs font-bold uppercase ${row.severity === 'critical' || row.severity === 'high' ? 'text-red-400 bg-red-500/10' :
+                                                row.severity === 'medium' ? 'text-orange-400 bg-orange-500/10' :
+                                                    'text-blue-400 bg-blue-500/10'
                                             }`}>
-                                            {row.score}
+                                            {row.severity}
                                         </span>
                                     </td>
                                     <td className="py-4">
                                         <div className="flex items-center gap-2">
                                             <Globe size={14} />
-                                            <span>{row.source}</span>
+                                            <span>{row.ip || 'Internal'}</span>
                                         </div>
                                     </td>
                                     <td className="py-4 text-right pr-2">
