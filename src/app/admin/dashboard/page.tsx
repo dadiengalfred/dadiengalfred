@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderKanban, Eye, Server, Pencil, Plus, Zap, Globe } from "lucide-react";
+import { FolderKanban, Eye, Server, Pencil, Plus, Zap, Globe, X, ShieldCheck, CheckCircle, AlertTriangle, Info } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { timeAgo } from "@/utils/time.utils";
@@ -12,6 +12,26 @@ export default function DashboardPage() {
         systemHealth: "Calculating...",
         recentActivity: []
     });
+    const [scanning, setScanning] = useState(false);
+    const [scanResults, setScanResults] = useState<any>(null);
+
+    const handleScan = async () => {
+        setScanning(true);
+        try {
+            const res = await fetch("/api/admin/security/scan", { method: "POST" });
+            const data = await res.json();
+            if (data.success) {
+                setScanResults(data.data);
+            } else {
+                alert("Scan failed");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Error running scan");
+        } finally {
+            setScanning(false);
+        }
+    };
 
     useEffect(() => {
         fetch("/api/admin/stats")
@@ -115,11 +135,17 @@ export default function DashboardPage() {
                             </div>
                             <span className="text-sm font-medium text-gray-300 group-hover:text-white">Add New Project</span>
                         </Link>
-                        <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-left group">
-                            <div className="p-2 bg-purple-500/10 text-purple-400 rounded-lg group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <button
+                            onClick={handleScan}
+                            disabled={scanning}
+                            className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-left group disabled:opacity-50"
+                        >
+                            <div className={`p-2 bg-purple-500/10 text-purple-400 rounded-lg group-hover:bg-purple-500 group-hover:text-white transition-colors ${scanning ? 'animate-pulse' : ''}`}>
                                 <Zap size={18} />
                             </div>
-                            <span className="text-sm font-medium text-gray-300 group-hover:text-white">Run Security Scan</span>
+                            <span className="text-sm font-medium text-gray-300 group-hover:text-white">
+                                {scanning ? "Scanning System..." : "Run Security Scan"}
+                            </span>
                         </button>
                         <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-left group">
                             <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg group-hover:bg-emerald-500 group-hover:text-white transition-colors">
@@ -130,6 +156,56 @@ export default function DashboardPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Security Scan Modal */}
+            {scanResults && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+                    <div className="bg-[#16181D] w-full max-w-lg rounded-3xl border border-white/10 shadow-2xl overflow-hidden animate-fade-in-up">
+                        <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <ShieldCheck className="text-emerald-500" size={24} />
+                                <div>
+                                    <h2 className="text-xl font-bold text-white">Security Report</h2>
+                                    <p className="text-xs text-gray-400">Score: <span className={scanResults.score > 80 ? "text-emerald-400" : "text-amber-400"}>{scanResults.score}/100</span></p>
+                                </div>
+                            </div>
+                            <button onClick={() => setScanResults(null)} className="text-gray-400 hover:text-white transition-colors">
+                                <X size={24} />
+                            </button>
+                        </div>
+                        <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                            {scanResults.results.map((result: any, i: number) => (
+                                <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+                                    <div className="mt-1">
+                                        {result.status === "PASS" && <CheckCircle size={18} className="text-emerald-400" />}
+                                        {result.status === "FAIL" && <X size={18} className="text-red-400" />}
+                                        {result.status === "WARN" && <AlertTriangle size={18} className="text-amber-400" />}
+                                        {result.status === "INFO" && <Info size={18} className="text-blue-400" />}
+                                    </div>
+                                    <div>
+                                        <h4 className="text-sm font-semibold text-white">{result.check}</h4>
+                                        <p className="text-xs text-gray-400">{result.message}</p>
+                                    </div>
+                                    <span className={`ml-auto text-xs font-bold px-2 py-1 rounded bg-black/20 ${result.status === "PASS" ? "text-emerald-400" :
+                                            result.status === "FAIL" ? "text-red-400" :
+                                                result.status === "WARN" ? "text-amber-400" : "text-blue-400"
+                                        }`}>
+                                        {result.status}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="p-6 border-t border-white/5 bg-white/5">
+                            <button
+                                onClick={() => setScanResults(null)}
+                                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium transition-all"
+                            >
+                                Close Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
