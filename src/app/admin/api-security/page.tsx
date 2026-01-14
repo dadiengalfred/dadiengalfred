@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Search, Globe, PlusCircle, AlertOctagon } from "lucide-react";
+import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Globe, PlusCircle, AlertOctagon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { timeAgo } from "@/utils/time.utils";
 
