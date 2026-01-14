@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { format } from "date-fns";
 import {
     Calendar,
     Mail,
@@ -128,7 +127,7 @@ export default function BookingsPage() {
                                             <span className="w-1 h-1 bg-gray-600 rounded-full"></span>
                                             <div className="flex items-center gap-1.5">
                                                 <Clock size={14} />
-                                                {format(new Date(booking.createdAt), "MMM d, yyyy")}
+                                                {new Date(booking.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </div>
                                         </div>
                                     </div>
@@ -144,7 +143,7 @@ export default function BookingsPage() {
                                         {booking.requestedDate && (
                                             <span className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-medium flex items-center gap-1.5">
                                                 <Calendar size={12} />
-                                                Requested: {format(new Date(booking.requestedDate), "MMM d, yyyy")}
+                                                Requested: {new Date(booking.requestedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </span>
                                         )}
                                     </div>

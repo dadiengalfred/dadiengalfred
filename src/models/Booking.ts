@@ -7,7 +7,7 @@ export interface IBooking extends Document {
   requestedDate?: Date;
   message: string;
   status: "pending" | "confirmed" | "completed" | "cancelled";
-  calId?: number;
+  calId?: string;
   meetingUrl?: string;
   startTime?: Date;
   endTime?: Date;
@@ -39,7 +39,7 @@ const BookingSchema: Schema = new Schema(
       enum: ["pending", "confirmed", "completed", "cancelled"],
       default: "pending",
     },
-    calId: { type: Number },
+    calId: { type: String },
     meetingUrl: { type: String },
     startTime: { type: Date },
     endTime: { type: Date },
@@ -50,7 +50,14 @@ const BookingSchema: Schema = new Schema(
   }
 );
 
-const Booking: Model<IBooking> =
-  mongoose.models.Booking || mongoose.model<IBooking>("Booking", BookingSchema);
+// Force recompilation of model if it already exists to pick up schema changes
+if (mongoose.models.Booking) {
+  delete mongoose.models.Booking;
+}
+
+const Booking: Model<IBooking> = mongoose.model<IBooking>(
+  "Booking",
+  BookingSchema
+);
 
 export default Booking;
