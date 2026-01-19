@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Raleway } from "next/font/google";
 import ViewTracker from "@/components/ViewTracker";
+import { Suspense } from "react";
 import "./globals.css";
 import { BookingProvider } from "@/context/booking.context";
 
@@ -82,7 +83,9 @@ export default function RootLayout({
                 />
             </head>
             <body className={`${raleway.className} bg-slate-100 dark:bg-gray-900`}>
-                <ViewTracker />
+                <Suspense fallback={null}>
+                    <ViewTracker />
+                </Suspense>
                 <BookingProvider>
                     {children}
                 </BookingProvider>
