@@ -19,6 +19,7 @@ export default function BotControl({ onRunComplete }: { onRunComplete?: () => vo
             }
         } catch {
             setResult({ success: false, error: "Network Error" });
+        } finally {
             setIsLoading(false);
         }
     };

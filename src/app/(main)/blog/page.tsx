@@ -3,6 +3,8 @@ import dbConnect from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
 import { CalendarDays, ArrowRight } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 async function getPosts() {
     await dbConnect();
     return BlogPost.find({ status: "published" }).sort({ createdAt: -1 });

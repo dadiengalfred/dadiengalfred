@@ -13,9 +13,14 @@ const parser = new Parser();
 // Curated list of Tech RSS Feeds
 const RSS_FEEDS = [
   "https://techcrunch.com/feed/",
+  "https://www.wired.com/feed/rss",
+  "https://www.engadget.com/rss.xml",
   "https://www.theverge.com/rss/index.xml",
-  "https://feeds.feedburner.com/venturebeat/SZYF",
-  "https://www.wired.com/feed/category/tech/latest/rss",
+  "https://mashable.com/feeds/rss/tech",
+  "https://www.cnet.com/rss/news/",
+  "https://gizmodo.com/rss",
+  "https://www.digitaltrends.com/feed/",
+  "https://feeds.arstechnica.com/arstechnica/index",
 ];
 
 export async function fetchTrendingNews() {
@@ -203,8 +208,10 @@ export async function runBlogBot() {
 
   let createdCount = 0;
 
-  // Process top 2 candidates to avoid spamming validity
-  for (const article of articles.slice(0, 2)) {
+  // Process candidates until we have 2 new posts or run out
+  for (const article of articles) {
+    if (createdCount >= 2) break;
+
     const post = await generateBlogPost(article);
     if (post) createdCount++;
   }

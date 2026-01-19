@@ -16,8 +16,8 @@ export default function ViewTracker() {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        path: pathname,
-                        query: searchParams.toString(),
+                        action: "view_page",
+                        target: pathname + (searchParams.toString() ? `?${searchParams.toString()}` : ""),
                     }),
                 });
             } catch (e) {
