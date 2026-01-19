@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/utils/data.utils";
 import { NavLink } from "@/utils/types.utils";
@@ -15,6 +16,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const { openBooking } = useBooking();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +43,11 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Reset active section when path changes
+  useEffect(() => {
+    setActiveSection("");
+  }, [pathname]);
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
@@ -52,8 +59,8 @@ const Navbar = () => {
         <div className="flex justify-between items-center py-4">
           <div className="flex-shrink-0">
             <Link
-              href="#home"
-              onClick={(e) => handleSmoothScroll(e, "#home", setIsOpen)}
+              href={pathname === "/" ? "#home" : "/"}
+              onClick={(e) => handleSmoothScroll(e, pathname === "/" ? "#home" : "/", setIsOpen)}
               className="hover:scale-105 transition-transform duration-300 block"
             >
               <div className="relative">
@@ -78,25 +85,33 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:flex space-x-8">
-            {navLinks.map((link: NavLink) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleSmoothScroll(e, link.href, setIsOpen)}
-                className={`relative font-medium transition-all duration-300 group ${activeSection === link.href
-                  ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-                  }`}
-              >
-                {link.name}
-                <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300 ${activeSection === link.href
-                    ? "w-full"
-                    : "w-0 group-hover:w-full"
+            {navLinks.map((link: NavLink) => {
+              const isActive = activeSection === link.href || (link.href.startsWith('/') && pathname?.startsWith(link.href));
+
+              // Handle cross-page navigation from Blog to Home sections
+              const isHomePage = pathname === "/";
+              const targetHref = (!isHomePage && link.href.startsWith("#")) ? `/${link.href}` : link.href;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={targetHref}
+                  onClick={(e) => handleSmoothScroll(e, targetHref, setIsOpen)}
+                  className={`relative font-medium transition-all duration-300 group ${isActive
+                    ? "text-indigo-600 dark:text-indigo-400"
+                    : "text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
                     }`}
-                ></span>
-              </Link>
-            ))}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300 ${isActive
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                      }`}
+                  ></span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="hidden md:flex items-center gap-3">
@@ -124,19 +139,27 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden">
           <div className="px-2 pt-2 pb-3 space-y-1 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200/50 dark:border-gray-700/50 shadow-lg">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleSmoothScroll(e, link.href, setIsOpen)}
-                className={`block px-3 py-3 text-base font-medium rounded-md transition-all duration-300 ${activeSection === link.href
-                  ? "text-indigo-600 bg-indigo-50/80"
-                  : "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/80"
-                  }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href || (link.href.startsWith('/') && pathname?.startsWith(link.href));
+
+              // Handle cross-page navigation from Blog to Home sections
+              const isHomePage = pathname === "/";
+              const targetHref = (!isHomePage && link.href.startsWith("#")) ? `/${link.href}` : link.href;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={targetHref}
+                  onClick={(e) => handleSmoothScroll(e, targetHref, setIsOpen)}
+                  className={`block px-3 py-3 text-base font-medium rounded-md transition-all duration-300 ${isActive
+                    ? "text-indigo-600 bg-indigo-50/80"
+                    : "text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/80"
+                    }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
             <button
               onClick={() => {
                 setIsOpen(false);

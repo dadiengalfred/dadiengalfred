@@ -1,16 +1,32 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 export default function ViewTracker() {
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+
     useEffect(() => {
-        // Track view on mount (SPA navigation)
-        // In a real production app, we might want to debounce or check session storage 
-        // to avoid counting every refresh as a unique view.
-        if (process.env.NODE_ENV === 'production' || true) { // Enabled for now
-            fetch("/api/analytics/view", { method: "POST" }).catch(err => console.error(err));
-        }
-    }, []);
+        // Track view on mount/change
+        const logVisit = async () => {
+            // In a real app, strict deduping might be needed, but for "Live Traffic" raw hits are fine.
+            try {
+                await fetch("/api/security/log", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        path: pathname,
+                        query: searchParams.toString(),
+                    }),
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        logVisit();
+    }, [pathname, searchParams]);
 
     return null;
 }

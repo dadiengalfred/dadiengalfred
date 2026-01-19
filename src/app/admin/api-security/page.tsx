@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Globe, PlusCircle, AlertOctagon, X  } from "lucide-react";
+import { ShieldAlert, Shield, Activity, ShieldCheck, MoreVertical, Globe, PlusCircle, AlertOctagon, X, Ban, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { timeAgo } from "@/utils/time.utils";
 
@@ -8,7 +8,8 @@ export default function ApiSecurityPage() {
     const [stats, setStats] = useState<any>({
         alerts: { critical: 0, high: 0, medium: 0, low: 0 },
         networkData: { ips: [], recentTraffic: [] },
-        recentEvents: []
+        recentEvents: [],
+        blockedIps: []
     });
 
     const [activeModal, setActiveModal] = useState<'ips' | 'traffic' | 'events' | null>(null);
@@ -23,6 +24,34 @@ export default function ApiSecurityPage() {
             })
             .catch(err => console.error(err));
     }, []);
+
+    const handleBlockIp = async (ip: string) => {
+        if (!confirm(`Are you sure you want to block ${ip}?`)) return;
+        try {
+            const res = await fetch("/api/admin/security/block", {
+                method: "POST",
+                body: JSON.stringify({ ip, reason: "Manual Block" })
+            });
+            if (res.ok) {
+                alert("IP Blocked");
+                window.location.reload();
+            }
+        } catch (e) { console.error(e); }
+    };
+
+    const handleUnblockIp = async (ip: string) => {
+        if (!confirm(`Unblock ${ip}?`)) return;
+        try {
+            const res = await fetch("/api/admin/security/block", {
+                method: "DELETE",
+                body: JSON.stringify({ ip })
+            });
+            if (res.ok) {
+                alert("IP Unblocked");
+                window.location.reload();
+            }
+        } catch (e) { console.error(e); }
+    };
 
     return (
         <div className="space-y-6 animate-fade-in">
@@ -48,7 +77,6 @@ export default function ApiSecurityPage() {
                             <h3 className="text-3xl font-bold text-white">{stats.alerts.critical}</h3>
                             <p className="text-gray-500 text-xs mt-1">Total Critical Events</p>
                         </div>
-                        {/* <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">+0.0%</span> */}
                     </div>
                 </div>
 
@@ -202,34 +230,43 @@ export default function ApiSecurityPage() {
 
             {/* Bottom Lists */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* External Exposure */}
-                <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 lg:col-span-1">
-                    <h3 className="font-semibold text-lg mb-6">External Exposure</h3>
-                    <div className="space-y-4">
-                        {[
-                            { id: 1, title: 'A07:2021 - Identification', sub: 'External Exposure' },
-                            { id: 2, title: 'A03:2021 - Injection', sub: 'SQL Injection' },
-                            { id: 3, title: 'A02:2021 - Cryptographic', sub: 'Failures' },
-                            { id: 4, title: 'A01:2021 - Broken Access', sub: 'Control' },
-                        ].map((item) => (
-                            <div key={item.id} className="flex items-center gap-4 group cursor-pointer">
-                                <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-sm font-bold text-gray-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">{item.id}</span>
-                                <div className="flex-1">
-                                    <h4 className="text-sm font-medium text-gray-200 group-hover:text-indigo-300 transition-colors">{item.title}</h4>
-                                    <p className="text-xs text-gray-500">{item.sub}</p>
+                {/* Blocked IPs Management */}
+                <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 lg:col-span-1 flex flex-col">
+                    <div className="flex justify-between items-center mb-6">
+                        <h3 className="font-semibold text-lg flex items-center gap-2">
+                            <Ban size={18} className="text-red-400" />
+                            Blocked IPs
+                        </h3>
+                        {/* Could add a manual "Add" button here */}
+                    </div>
+
+                    <div className="space-y-3 flex-1 overflow-y-auto max-h-[300px] custom-scrollbar">
+                        {stats.blockedIps?.length === 0 ? (
+                            <p className="text-gray-500 text-sm italic">No IPs currently blocked.</p>
+                        ) : (
+                            stats.blockedIps?.map((b: any) => (
+                                <div key={b._id} className="bg-white/5 p-3 rounded-lg border border-white/5 flex justify-between items-center group">
+                                    <div>
+                                        <div className="text-sm font-mono text-gray-300">{b.ip}</div>
+                                        <div className="text-[10px] text-gray-500">{new Date(b.createdAt).toLocaleDateString()}</div>
+                                    </div>
+                                    <button
+                                        onClick={() => handleUnblockIp(b.ip)}
+                                        className="p-1.5 text-gray-500 hover:text-red-400 hover:bg-white/10 rounded-md transition-colors"
+                                        title="Unblock IP"
+                                    >
+                                        <Trash2 size={14} />
+                                    </button>
                                 </div>
-                                <button className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5">
-                                    <PlusCircle size={16} />
-                                </button>
-                            </div>
-                        ))}
+                            ))
+                        )}
                     </div>
                 </div>
 
                 {/* View Results By (Table) */}
                 <div className="bg-[#16181D] border border-white/5 rounded-2xl p-6 lg:col-span-2 overflow-x-auto">
                     <div className="flex items-center justify-between mb-6">
-                        <h3 className="font-semibold text-lg">View Results By</h3>
+                        <h3 className="font-semibold text-lg">Recent Security Events</h3>
                         {stats.recentEvents.length > 4 && (
                             <button
                                 onClick={() => setActiveModal('events')}
@@ -238,7 +275,6 @@ export default function ApiSecurityPage() {
                                 View All
                             </button>
                         )}
-                        {/* <MoreVertical size={20} className="text-gray-500 cursor-pointer" /> */}
                     </div>
 
                     <table className="w-full text-left text-sm text-gray-400">
@@ -248,7 +284,7 @@ export default function ApiSecurityPage() {
                                 <th className="pb-3">Target</th>
                                 <th className="pb-3 text-center">Severity</th>
                                 <th className="pb-3">Source IP</th>
-                                <th className="pb-3 text-right pr-2">Check</th>
+                                <th className="pb-3 text-right pr-2">Action</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
@@ -256,7 +292,7 @@ export default function ApiSecurityPage() {
                                 <tr>
                                     <td colSpan={5} className="py-8 text-center text-gray-600">No security events recorded recently.</td>
                                 </tr>
-                            ) : stats.recentEvents.slice(0, 4).map((row: any, i: number) => (
+                            ) : stats.recentEvents.slice(0, 5).map((row: any, i: number) => (
                                 <tr key={i} className="group hover:bg-white/5 transition-colors">
                                     <td className="py-4 pl-2">
                                         <div className="flex items-center gap-3">
@@ -290,9 +326,13 @@ export default function ApiSecurityPage() {
                                         </div>
                                     </td>
                                     <td className="py-4 text-right pr-2">
-                                        <button className="p-1 hover:text-white transition-colors">
-                                            <MoreVertical size={16} />
-                                        </button>
+                                        {row.ip && row.ip !== "Unknown" && row.ip !== "Internal" && (
+                                            <button
+                                                onClick={() => handleBlockIp(row.ip)}
+                                                className="p-1 hover:text-red-400 transition-colors" title="Block IP">
+                                                <Ban size={16} />
+                                            </button>
+                                        )}
                                     </td>
                                 </tr>
                             ))}
@@ -321,14 +361,22 @@ export default function ApiSecurityPage() {
                             {activeModal === 'ips' && (
                                 <div className="space-y-2">
                                     {stats.networkData.ips.map((item: any, i: number) => (
-                                        <div key={i} className="flex gap-4 items-center p-2 border-b border-white/5 last:border-0 hover:bg-white/5 rounded-lg">
-                                            <div className="w-32 text-sm text-gray-400 font-mono">
-                                                {item.ip}
+                                        <div key={i} className="flex gap-4 items-center p-2 border-b border-white/5 last:border-0 hover:bg-white/5 rounded-lg justify-between group">
+                                            <div className="flex gap-4 items-center">
+                                                <div className="w-32 text-sm text-gray-400 font-mono">
+                                                    {item.ip}
+                                                </div>
+                                                <div className="w-48 h-8 bg-indigo-500/20 rounded-md overflow-hidden relative">
+                                                    <div className="absolute top-0 left-0 h-full bg-indigo-500" style={{ width: `${Math.min(item.count * 10, 100)}%` }}></div>
+                                                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white font-bold">{item.count} Req</span>
+                                                </div>
                                             </div>
-                                            <div className="flex-1 h-8 bg-indigo-500/20 rounded-md overflow-hidden relative">
-                                                <div className="absolute top-0 left-0 h-full bg-indigo-500" style={{ width: `${Math.min(item.count * 10, 100)}%` }}></div>
-                                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white font-bold">{item.count} Req</span>
-                                            </div>
+                                            <button
+                                                onClick={() => handleBlockIp(item.ip)}
+                                                className="opacity-0 group-hover:opacity-100 p-2 text-gray-500 hover:text-red-400 flex items-center gap-1 text-xs transition-all"
+                                            >
+                                                <Ban size={14} /> Block
+                                            </button>
                                         </div>
                                     ))}
                                 </div>

@@ -3,9 +3,12 @@ export const handleSmoothScroll = (
   href: string,
   setIsOpen?: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
+  // If not a hash link, allow default navigation (for regular pages like /blog)
+  if (!href.startsWith("#")) return;
+
   e.preventDefault();
 
-  const targetId = href.replace('#', '');
+  const targetId = href.replace("#", "");
   const targetElement = document.getElementById(targetId);
 
   if (targetElement) {
@@ -14,11 +17,11 @@ export const handleSmoothScroll = (
 
     window.scrollTo({
       top: targetPosition,
-      behavior: 'smooth'
+      behavior: "smooth",
     });
 
     setIsOpen?.(false);
 
-    window.history.pushState(null, '', href);
+    window.history.pushState(null, "", href);
   }
 };

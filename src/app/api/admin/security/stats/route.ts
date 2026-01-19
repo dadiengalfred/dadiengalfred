@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import ActivityLog from "@/models/ActivityLog";
+import BlockedIp from "@/models/BlockedIp";
 
 export async function GET() {
   try {
@@ -48,30 +49,33 @@ export async function GET() {
       count: ipCounts[ip],
     }));
 
-    // 3. Recent Security Events (Table)
+    // 3. Blocked IPs
+    const blockedIps = await BlockedIp.find().sort({ createdAt: -1 });
+
+    // 4. Recent Security Events
     const recentSecurityEvents = await ActivityLog.find({
-      type: { $in: ["security", "threat", "traffic"] }, // Show traffic too for the table? User asked for 'API Security'.
-      // Actually, usually 'API Security' shows threats. But let's show 'traffic' as 'requests' so the table isn't empty.
+      type: { $in: ["security", "threat"] }, // Focus on actual security items for the table
     })
       .sort({ createdAt: -1 })
-      .limit(10);
+      .limit(20);
 
     return NextResponse.json({
       success: true,
       data: {
         alerts,
         networkData: {
-          ips: distinctIPs.slice(0, 10), // Top active IPs
-          recentTraffic, // For map plotting
+          ips: distinctIPs.slice(0, 10),
+          recentTraffic,
         },
         recentEvents: recentSecurityEvents,
+        blockedIps: blockedIps || [],
       },
     });
   } catch (error) {
     console.error("Failed to fetch security stats:", error);
     return NextResponse.json(
       { success: false, error: "Failed to fetch stats" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

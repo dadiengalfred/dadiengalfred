@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, FolderKanban, LogOut, ShieldCheck, CalendarDays, Mail } from "lucide-react";
+import { LayoutDashboard, FolderKanban, LogOut, ShieldCheck, CalendarDays, Mail, Share2 } from "lucide-react";
 import { handleSignOut } from "@/app/actions/auth";
 
 export default function AdminSidebar() {
@@ -52,6 +52,22 @@ export default function AdminSidebar() {
                 >
                     <ShieldCheck size={20} />
                     <span className="font-medium">API Security</span>
+                </Link>
+                <Link
+                    href="/admin/posts"
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/posts") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
+                        }`}
+                >
+                    <Share2 size={20} />
+                    <span className="font-medium">Social Posts</span>
+                </Link>
+                <Link
+                    href="/admin/blog"
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive("/admin/blog") ? "bg-white/10 text-white" : "text-gray-400 hover:text-white hover:bg-white/5"
+                        }`}
+                >
+                    <FolderKanban size={20} />
+                    <span className="font-medium">Blog & Bot</span>
                 </Link>
                 <Link
                     href="/admin/projects"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, FormEvent, useEffect } from "react";
-import { Plus, Loader2, X, Pencil, Trash2, GripVertical, Upload, MousePointerClick } from "lucide-react";
+import { Plus, Loader2, X, Pencil, Trash2, GripVertical, Upload, MousePointerClick, Share2 } from "lucide-react";
 import Image from "next/image";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 
@@ -233,6 +233,16 @@ export default function ProjectsPage() {
 
                                                     {/* Actions */}
                                                     <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                window.location.href = `/admin/posts?context=${encodeURIComponent(`Update on project: ${project.title}. ${project.description}`)}&image=${encodeURIComponent(project.imageUrl || project.image)}&link=${encodeURIComponent(project.link)}`;
+                                                            }}
+                                                            className="p-2 bg-blue-600/80 hover:bg-blue-600 backdrop-blur-sm rounded-lg text-white"
+                                                            title="Post Update"
+                                                        >
+                                                            <Share2 size={16} />
+                                                        </button>
                                                         <button
                                                             onClick={() => handleEdit(project)}
                                                             className="p-2 bg-indigo-600/80 hover:bg-indigo-600 backdrop-blur-sm rounded-lg text-white"
