@@ -85,10 +85,15 @@ export default async function BlogPostPage({ params }: Props) {
 
                 {/* Content */}
                 <div
-                    className="prose prose-invert prose-indigo max-w-none prose-lg md:prose-xl
-            prose-headings:!text-white prose-p:!text-gray-200 prose-p:!leading-relaxed prose-li:!text-gray-200
-            prose-a:!text-indigo-400 prose-strong:!text-white prose-code:!text-indigo-300
-            [&>p]:text-gray-200 [&>li]:text-gray-200"
+                    className="prose prose-invert prose-indigo max-w-none prose-lg md:prose-xl text-gray-200
+            prose-headings:!text-white prose-h1:!text-white prose-h2:!text-white prose-h3:!text-white prose-h4:!text-white
+            prose-p:!text-gray-200 prose-p:!leading-relaxed 
+            prose-li:!text-gray-200 
+            prose-a:!text-indigo-400 prose-a:no-underline hover:prose-a:underline
+            prose-strong:!text-white 
+            prose-blockquote:!text-gray-300 prose-blockquote:!border-l-indigo-500
+            prose-code:!text-indigo-300
+            [&_*]:text-gray-200 [&_h1]:!text-white [&_h2]:!text-white [&_h3]:!text-white"
                     dangerouslySetInnerHTML={{ __html: post.content }}
                 />
 
