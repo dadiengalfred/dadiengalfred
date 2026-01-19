@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     const { SocialService } = await import("@/lib/services/social");
 
     // Create the post entry first as "Draft" or "Processing"
-    let post = await Post.create({
+    const post = await Post.create({
       ...body,
       status: "processing",
     });

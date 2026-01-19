@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, Share2, Tag } from "lucide-react";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -17,7 +17,7 @@ async function getPost(slug: string) {
     try {
         post.views += 1;
         await post.save();
-    } catch (e) { }
+    } catch { }
 
     return post;
 }

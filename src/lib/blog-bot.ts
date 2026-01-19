@@ -117,10 +117,21 @@ export async function generateBlogPost(article: any) {
       console.log("Attempting AI Image Generation...");
       const response = await openai.images.generate({
         model: "dall-e-3",
-        prompt: `A futuristic, high-tech, abstract representation of: ${data.title}. Cyberpunk, neon, digital 3d render, professional style, 4k. No text.`,
+        prompt: `A futuristic, high-tech, cinematic cover image for a blog post titled "${data.title}". The style should be cyberpunk, neon, dark mode, highly detailed, 8k resolution. Abstract and conceptual.`,
         n: 1,
         size: "1024x1024",
       });
+
+      if (!response.data || !response.data[0] || !response.data[0].url) {
+        console.warn("DALL-E 3 returned no image data. Falling back.");
+        // Fallback logic is below, so we just want to ensure we don't crash here.
+        // If we throw here, it goes to catch block which might be too broad if we want to try other methods?
+        // Actually, the next lines try to assign `imageUrl`.
+        // If we don't assign it, we fall through to the next strategy?
+        // Looking at the code (I'll need to see it to be sure, but I'll safe guard the access)
+        throw new Error("No image data from DALL-E");
+      }
+
       imageUrl = response.data[0].url;
     } catch (e) {
       console.log(

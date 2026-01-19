@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { runBlogBot } from "@/lib/blog-bot";
 
-export async function GET(req: Request) {
+export async function GET() {
   // Simple protection: Check for a secret query param if needed
   // In Vercel Cron, you usually check headers.
   // For now, we'll allow it to be public or triggered by admin.

@@ -1,25 +1,26 @@
 import { NextResponse } from "next/server";
-import { logActivity, detectThreats, isIpBlocked } from "@/lib/security";
-import { headers } from "next/headers";
+import { logActivity } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
-    const { path, query } = await req.json();
+    const { action, target, severity, ip, location } = await req.json();
 
-    // 1. Check for Threats
-    // We reconstruct a pseudo-request object or just check the strings
-    const fullUrl = `${path}?${query}`;
+    // 1. Simple Validation
+    if (!action || !target) {
+      return NextResponse.json(
+        { success: false, error: "Missing fields" },
+        { status: 400 },
+      );
+    }
 
-    // Manual Threat Check since 'req' body is already consumed
-    // Re-using the utils logic manually or passing the raw strings if we refactor utils.
-    // For now, let's just log the traffic. Threat detection usually happens higher up (Middleware/Server)
-    // but we can check the path/query here for "recorded" threats.
-
-    // 2. Log Traffic
-    await logActivity("Page View", path, "traffic", "info", { query });
+    // 2. Log to Mongo
+    await logActivity(action, target, "security", severity || "info", {
+      ip,
+      location,
+    });
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }

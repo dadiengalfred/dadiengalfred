@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Save, Loader2, Plus, Trash2 } from "lucide-react";
+import { X, Loader2, Plus, Save } from "lucide-react";
 
 interface Props {
     post: any;

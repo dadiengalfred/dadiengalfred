@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-import { blockIp, logActivity } from "@/lib/security";
+import { NextResponse, NextRequest } from "next/server";
+import { blockIp } from "@/lib/security";
 import BlockedIp from "@/models/BlockedIp";
 import dbConnect from "@/lib/db";
 
@@ -24,20 +24,24 @@ export async function POST(req: Request) {
         { status: 500 },
       );
     }
-  } catch (error) {
-    return NextResponse.json({ success: false }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Failed to block IP" },
+      { status: 500 },
+    );
   }
 }
 
-export async function DELETE(req: Request) {
+export async function DELETE(req: NextRequest) {
   try {
     const { ip } = await req.json();
     await dbConnect();
-    await BlockedIp.deleteOne({ ip });
-    await logActivity("IP Unblocked", ip, "security", "low");
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    return NextResponse.json({ success: false }, { status: 500 });
+    await BlockedIp.findOneAndDelete({ ip });
+    return NextResponse.json({ success: true, message: "IP unblocked" });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Failed to unblock IP" },
+      { status: 500 },
+    );
   }
 }

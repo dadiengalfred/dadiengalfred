@@ -7,7 +7,7 @@ export async function GET() {
     await dbConnect();
     const posts = await BlogPost.find({}).sort({ createdAt: -1 });
     return NextResponse.json({ success: true, data: posts });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     await dbConnect();
     const post = await BlogPost.create(body);
     return NextResponse.json({ success: true, data: post });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
@@ -39,7 +39,7 @@ export async function PUT(req: Request) {
       new: true,
     });
     return NextResponse.json({ success: true, data: post });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
@@ -62,7 +62,10 @@ export async function DELETE(req: Request) {
 
     await BlogPost.findByIdAndDelete(id);
     return NextResponse.json({ success: true });
-  } catch (e) {
-    return NextResponse.json({ success: false }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Delete failed" },
+      { status: 500 },
+    );
   }
 }

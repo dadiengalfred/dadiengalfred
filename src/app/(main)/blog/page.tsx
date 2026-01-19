@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import dbConnect from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
-import { CalendarDays, Clock, ArrowRight } from "lucide-react";
+import { CalendarDays, ArrowRight } from "lucide-react";
 
 async function getPosts() {
     await dbConnect();
@@ -31,7 +30,7 @@ export default async function BlogPage() {
                 ) : (
                     posts.map((post) => (
                         <Link
-                            key={post._id}
+                            key={post._id.toString()}
                             href={`/blog/${post.slug}`}
                             className="group bg-[#0F1115] border border-white/5 rounded-2xl overflow-hidden hover:border-indigo-500/30 transition-all hover:-translate-y-1"
                         >
