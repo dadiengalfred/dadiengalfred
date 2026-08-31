@@ -39,7 +39,8 @@ export const SocialService = {
           responseType: "arraybuffer",
         });
         imageBuffer = Buffer.from(imageRes.data);
-        mimeType = imageRes.headers["content-type"] || "image/jpeg";
+        const contentType = imageRes.headers["content-type"];
+        mimeType = typeof contentType === "string" ? contentType : "image/jpeg";
       } catch (err) {
         console.error("Failed to fetch image:", err);
         // Continue without image? Or fail? Let's log and continue without image for now, or maybe throw?

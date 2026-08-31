@@ -1,39 +1,37 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import GlobalStats from "@/models/GlobalStats";
+import ActivityLog from "@/models/ActivityLog";
 
 export async function POST(request: Request) {
   try {
     await dbConnect();
 
-    // Upsert the stats document (create if not exists)
-    // We assume only one document for global stats
+    const body = await request.json().catch(() => ({}));
+    const path = typeof body.path === "string" && body.path.startsWith("/")
+      ? body.path.slice(0, 500)
+      : "/";
+
     const stats = await GlobalStats.findOneAndUpdate(
       {},
       { $inc: { totalViews: 1 } },
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );
 
-    // Track Visitor Details
-    const ip = request.headers.get("x-forwarded-for") || "Unknown Icon";
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "Unknown";
     const country = request.headers.get("x-vercel-ip-country") || "Unknown";
     const city = request.headers.get("x-vercel-ip-city") || "Unknown";
     const location = city !== "Unknown" ? `${city}, ${country}` : country;
 
-    // Log separate "Traffic" entry (maybe throttle this in prod, but fine for now)
-    // We only log if it's not a generic localhost hit to keep DB clean, OR we log everything for "Real Data" request.
-    // Let's log everything.
     try {
-      // Dynamic import to avoid circular dep issues in some setups, though simple import is fine here.
-      const ActivityLog = (await import("@/models/ActivityLog")).default;
       await ActivityLog.create({
         action: "Page View",
-        target: "Portfolio",
+        target: path,
         type: "traffic",
         severity: "info",
         ip,
         location,
-        meta: { userAgent: request.headers.get("user-agent") },
+        meta: { userAgent: request.headers.get("user-agent") || "Unknown" },
       });
     } catch (e) {
       console.error("Failed to log visitor", e);

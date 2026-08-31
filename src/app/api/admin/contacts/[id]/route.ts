@@ -46,6 +46,9 @@ export async function PATCH(
 
     await dbConnect();
     const { status } = await req.json();
+    if (status !== "read" && status !== "unread") {
+      return NextResponse.json({ error: "Invalid message status" }, { status: 400 });
+    }
 
     const contact = await Contact.findByIdAndUpdate(
       id,

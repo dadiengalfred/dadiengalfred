@@ -75,10 +75,12 @@ export type Project = {
   title: string;
   description: string;
   image: string;
+  imageUrl?: string;
   link?: string;
   liveUrl?: string; // Add liveUrl
   githubUrl?: string; // Add githubUrl
   techStack?: string[]; // Add techStack
   tags?: string[];
   createdAt?: string;
+  clicks?: number;
 };

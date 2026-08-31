@@ -2,9 +2,12 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import ActivityLog from "@/models/ActivityLog";
 import mongoose from "mongoose";
+import { auth } from "@/auth";
 
 export async function POST() {
   try {
+    const session = await auth();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     await dbConnect();
 
     const results = [];

@@ -2,9 +2,12 @@ import { NextResponse, NextRequest } from "next/server";
 import { blockIp } from "@/lib/security";
 import BlockedIp from "@/models/BlockedIp";
 import dbConnect from "@/lib/db";
+import { auth } from "@/auth";
 
 export async function POST(req: Request) {
   try {
+    const session = await auth();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { ip, reason } = await req.json();
 
     if (!ip) {
@@ -34,6 +37,8 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const session = await auth();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { ip } = await req.json();
     await dbConnect();
     await BlockedIp.findOneAndDelete({ ip });

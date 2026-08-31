@@ -94,6 +94,25 @@ export default function MessagesPage() {
         }
     };
 
+    const selectMessage = async (message: ContactMessage) => {
+        setSelectedId(message._id);
+        if (message.status !== "unread") return;
+
+        setMessages(prev => prev.map(item => item._id === message._id ? { ...item, status: "read" } : item));
+        try {
+            const response = await fetch(`/api/admin/contacts/${message._id}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: "read" }),
+            });
+            if (!response.ok) throw new Error("Failed to mark message as read");
+            window.dispatchEvent(new Event("admin:notifications-changed"));
+        } catch (error) {
+            console.error(error);
+            setMessages(prev => prev.map(item => item._id === message._id ? { ...item, status: "unread" } : item));
+        }
+    };
+
     const handleSendReply = async () => {
         if (!replyText.trim() || !selectedId) return;
 
@@ -173,7 +192,7 @@ export default function MessagesPage() {
                         filteredMessages.map(msg => (
                             <div
                                 key={msg._id}
-                                onClick={() => setSelectedId(msg._id)}
+                                onClick={() => void selectMessage(msg)}
                                 className={`p-4 border-b border-white/5 cursor-pointer hover:bg-white/5 transition-colors ${selectedId === msg._id ? 'bg-white/5' : ''}`}
                             >
                                 <div className="flex justify-between items-start mb-1">

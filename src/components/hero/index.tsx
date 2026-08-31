@@ -10,7 +10,12 @@ const Hero = () => {
   const [currentWord, setCurrentWord] = useState<number>(0);
 
   const handleResumeClick = () => {
-    window.open('/assets/resume.pdf', '_blank');
+    const link = document.createElement('a');
+    link.href = '/assets/resume.pdf';
+    link.download = 'Dadieng-Alfred-Gabriel-Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   };
 
   const words = ["Software Engineer", "Web3 Specialist", "Product-Led Developer"];

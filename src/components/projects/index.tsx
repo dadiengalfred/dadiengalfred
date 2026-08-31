@@ -19,9 +19,10 @@ const Projects = () => {
                 const data = await res.json();
                 if (data.success) {
                     // Map database fields to Project interface
-                    const mappedProjects = data.data.map((p: any) => ({
+                    const mappedProjects = data.data.map((p: Project) => ({
                         ...p,
                         image: p.imageUrl || p.image, // Handle both cases
+                        liveUrl: p.liveUrl || p.link,
                         techStack: p.techStack || p.tags || [], // Handle tags fallback
                     }));
                     setProjects(mappedProjects);
@@ -40,16 +41,20 @@ const Projects = () => {
         setVisibleProjects((prev) => prev + 6);
     };
 
-    const handleProjectClick = (project: Project) => {
-        setSelectedProject(project);
-        // Track click
+    const trackProjectClick = (project: Project, destination: "details" | "live" | "source") => {
         if (project._id) {
-            fetch("/api/analytics/click", {
+            void fetch("/api/analytics/click", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ projectId: project._id }),
+                body: JSON.stringify({ projectId: project._id, destination }),
+                keepalive: true,
             }).catch(err => console.error("Failed to track click", err));
         }
+    };
+
+    const handleProjectClick = (project: Project) => {
+        setSelectedProject(project);
+        trackProjectClick(project, "details");
     };
 
     return (
@@ -120,6 +125,7 @@ const Projects = () => {
                                                             href={project.liveUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
+                                                            onClick={() => trackProjectClick(project, "live")}
                                                             className="p-2 bg-gray-100 dark:bg-gray-700 rounded-full text-gray-600 dark:text-gray-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                                                             title="Live Site"
                                                         >
@@ -131,6 +137,7 @@ const Projects = () => {
                                                             href={project.githubUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
+                                                            onClick={() => trackProjectClick(project, "source")}
                                                             className="p-2 bg-gray-100 dark:bg-gray-700 rounded-full text-gray-600 dark:text-gray-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                                                             title="GitHub Repo"
                                                         >
@@ -191,6 +198,7 @@ const Projects = () => {
                 project={selectedProject}
                 isOpen={!!selectedProject}
                 onClose={() => setSelectedProject(null)}
+                onTrackClick={trackProjectClick}
             />
         </>
     );

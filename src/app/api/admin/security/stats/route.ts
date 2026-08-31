@@ -2,9 +2,12 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import ActivityLog from "@/models/ActivityLog";
 import BlockedIp from "@/models/BlockedIp";
+import { auth } from "@/auth";
 
 export async function GET() {
   try {
+    const session = await auth();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     await dbConnect();
 
     // 1. Alert Counts by Severity
@@ -17,6 +20,7 @@ export async function GET() {
         $match: {
           createdAt: { $gte: sevenDaysAgo },
           type: { $in: ["security", "threat"] },
+          action: { $ne: "view_page" },
         },
       },
       { $group: { _id: "$severity", count: { $sum: 1 } } },
@@ -40,7 +44,7 @@ export async function GET() {
       .limit(50);
 
     // Group by IP count for heatmap-ish representation
-    const ipCounts: any = {};
+    const ipCounts: Record<string, number> = {};
     recentTraffic.forEach((log) => {
       if (log.ip) ipCounts[log.ip] = (ipCounts[log.ip] || 0) + 1;
     });
@@ -55,6 +59,7 @@ export async function GET() {
     // 4. Recent Security Events
     const recentSecurityEvents = await ActivityLog.find({
       type: { $in: ["security", "threat"] }, // Focus on actual security items for the table
+      action: { $ne: "view_page" },
     })
       .sort({ createdAt: -1 })
       .limit(20);

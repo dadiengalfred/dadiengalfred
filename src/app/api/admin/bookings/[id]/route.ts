@@ -18,6 +18,9 @@ export async function PATCH(
 
     await dbConnect();
     const { status } = await req.json();
+    if (!["pending", "confirmed", "completed", "cancelled"].includes(status)) {
+      return NextResponse.json({ error: "Invalid booking status" }, { status: 400 });
+    }
 
     const booking = await Booking.findByIdAndUpdate(
       id,

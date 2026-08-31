@@ -11,15 +11,11 @@ interface Props {
 
 async function getPost(slug: string) {
     await dbConnect();
-    const post = await BlogPost.findOne({ slug });
-    if (!post) return null;
-
-    try {
-        post.views += 1;
-        await post.save();
-    } catch { }
-
-    return post;
+    return BlogPost.findOneAndUpdate(
+        { slug },
+        { $inc: { views: 1 } },
+        { new: true },
+    );
 }
 
 export default async function BlogPostPage({ params }: Props) {

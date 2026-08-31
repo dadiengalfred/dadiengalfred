@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
+import { auth } from "@/auth";
+
+async function isAuthorized() {
+  return Boolean(await auth());
+}
 
 export async function GET() {
   try {
+    if (!(await isAuthorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     await dbConnect();
     const posts = await BlogPost.find({}).sort({ createdAt: -1 });
     return NextResponse.json({ success: true, data: posts });
@@ -14,6 +20,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    if (!(await isAuthorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await req.json();
     await dbConnect();
     const post = await BlogPost.create(body);
@@ -25,6 +32,7 @@ export async function POST(req: Request) {
 
 export async function PUT(req: Request) {
   try {
+    if (!(await isAuthorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await req.json();
     const { _id, ...updateData } = body;
 
@@ -45,6 +53,7 @@ export async function PUT(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  if (!(await isAuthorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   // Expect query params for ID
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");

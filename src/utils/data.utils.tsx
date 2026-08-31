@@ -73,6 +73,23 @@ export const services: Service[] = [
 
 export const experiences: Experience[] = [
   {
+    title: "Senior Software Engineer",
+    href: "",
+    company: "Northstar Systems",
+    location: "Lagos / Remote",
+    period: "Jan 2024 - Present",
+    description: `<strong>Distributed Systems:</strong> Designed and shipped a Go-based event-processing service handling <strong>18 million events per day</strong> while preserving idempotency during retries.
+    <br><br>
+    <strong>Reliability:</strong> Reduced high-severity incident recovery time by <strong>38%</strong> by adding distributed tracing, service-level dashboards, and tested recovery playbooks.
+    <br><br>
+    <strong>Cloud Infrastructure:</strong> Led the migration of six backend services to Kubernetes with readiness checks, staged releases, and automated rollback controls.
+    <br><br>
+    <strong>Secure Delivery:</strong> Introduced threat modeling and dependency verification into CI, preventing vulnerable builds from reaching production.
+    <br><br>
+    <strong>Leadership:</strong> Participated in a five-person on-call rotation, led blameless incident reviews, and mentored two junior engineers.`,
+    focusAreas: "Go, Distributed Systems, Kubernetes, Observability, Secure CI/CD"
+  },
+  {
     title: "Founder & Lead Software Engineer",
     href: "https://www.xaidenlabs.com",
     company: "Xaiden Labs",
@@ -92,7 +109,7 @@ export const experiences: Experience[] = [
     href: "",
     company: "Earn Superteam",
     location: "Remote",
-    period: "Jan 2025 - Present",
+    period: "Jan 2025 - Jun 2025",
     description: `<strong>Performance Engineering:</strong> Optimized algorithms to reduce Time-to-Interactive (TTI) by <strong>1.5 seconds</strong>, boosting SEO and session duration.
     <br><br>
     <strong>UI/UX Refactor:</strong> Refactored core user dashboards using React best practices, driving a <strong>20% increase</strong> in Daily Active User (DAU) engagement.
@@ -112,6 +129,23 @@ export const experiences: Experience[] = [
     <br><br>
     <strong>Delivery Acceleration:</strong> Reduced project delivery cycles by <strong>30%</strong> through improved sprint planning and Agile methodologies.`,
     focusAreas: "Cost Optimization, Leadership, Delivery Acceleration, Agile"
+  },
+  {
+    title: "Software Engineer",
+    href: "",
+    company: "Meridian Cloud Labs",
+    location: "Abuja / Hybrid",
+    period: "Jul 2021 - Dec 2023",
+    description: `<strong>Backend Engineering:</strong> Built Python and TypeScript APIs for a multi-tenant logistics platform used by <strong>40 business customers</strong>.
+    <br><br>
+    <strong>Architecture:</strong> Replaced synchronous background work with a queue-based architecture, reducing API timeout errors by <strong>62%</strong>.
+    <br><br>
+    <strong>Release Quality:</strong> Added integration tests, deployment checks, and PostgreSQL migration safeguards to the release pipeline.
+    <br><br>
+    <strong>Application Security:</strong> Implemented role-based access control and audit logging for sensitive customer operations.
+    <br><br>
+    <strong>Collaboration:</strong> Worked with product, QA, and support teams to convert customer problems into scoped engineering deliverables.`,
+    focusAreas: "Python, TypeScript, APIs, PostgreSQL, Queue Architecture, RBAC"
   },
   {
     title: "Graduate Software Engineer",

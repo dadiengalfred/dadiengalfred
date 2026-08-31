@@ -2,15 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Project from "@/models/Project";
 import ActivityLog from "@/models/ActivityLog";
+import mongoose from "mongoose";
 
 export async function POST(request: NextRequest) {
   try {
     await dbConnect();
-    const { projectId } = await request.json();
+    const { projectId, destination } = await request.json();
 
-    if (!projectId) {
+    if (!projectId || !mongoose.Types.ObjectId.isValid(projectId)) {
       return NextResponse.json(
-        { success: false, error: "Missing projectId" },
+        { success: false, error: "Invalid projectId" },
         { status: 400 }
       );
     }
@@ -32,7 +33,10 @@ export async function POST(request: NextRequest) {
     await ActivityLog.create({
       action: "Project Clicked",
       target: project.title,
-      meta: { projectId: project._id },
+      meta: {
+        projectId: project._id,
+        destination: typeof destination === "string" ? destination.slice(0, 40) : "details",
+      },
     });
 
     return NextResponse.json({ success: true, clicks: project.clicks });

@@ -6,9 +6,10 @@ interface ProjectModalProps {
     project: Project | null;
     isOpen: boolean;
     onClose: () => void;
+    onTrackClick: (project: Project, destination: "live" | "source") => void;
 }
 
-export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
+export const ProjectModal = ({ project, isOpen, onClose, onTrackClick }: ProjectModalProps) => {
     if (!isOpen || !project) return null;
 
     return (
@@ -70,6 +71,7 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                                 href={project.liveUrl || project.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => onTrackClick(project, "live")}
                                 className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition-colors"
                             >
                                 <Globe size={20} />
@@ -81,6 +83,7 @@ export const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) =>
                                 href={project.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => onTrackClick(project, "source")}
                                 className="flex items-center gap-2 px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-semibold transition-colors"
                             >
                                 <Github size={20} />

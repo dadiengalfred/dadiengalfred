@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import AdminSidebar from "@/components/admin/Sidebar";
+import AdminShell from "@/components/admin/AdminShell";
 
 export default async function AdminLayout({
     children,
@@ -14,11 +14,8 @@ export default async function AdminLayout({
     }
 
     return (
-        <div className="min-h-screen bg-[#0F1115] text-white font-sans flex">
-            <AdminSidebar />
-            <main className="flex-1 p-8 overflow-y-auto h-screen">
-                {children}
-            </main>
-        </div>
+        <AdminShell user={{ name: session.user?.name, email: session.user?.email }}>
+            {children}
+        </AdminShell>
     );
 }
