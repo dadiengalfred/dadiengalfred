@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Alfred | Product-Led Software Engineer",
         description: "Architecting scalable software solutions for business growth.",
-        creator: "@xaidenlabs", // Update if you have a specific handle
+        creator: "@dadiengalfred",
         images: ["/assets/me.jpeg"],
     },
     verification: {

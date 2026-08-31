@@ -198,7 +198,7 @@ const Contact = () => {
                 </div>
                 <div className="flex space-x-4">
                   <Link
-                    href="https://x.com/xaidenlabs"
+                    href="https://x.com/dadiengalfred"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative w-12 h-12 flex items-center justify-center bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-600 dark:text-gray-400 rounded-xl border border-gray-200/50 dark:border-gray-700/50 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30"
@@ -214,7 +214,7 @@ const Contact = () => {
                     <Github size={20} />
                   </Link>
                   <Link
-                    href="https://t.me/xaidenlabs"
+                    href="https://t.me/dadiengalfred"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative w-12 h-12 flex items-center justify-center bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm text-gray-600 dark:text-gray-400 rounded-xl border border-gray-200/50 dark:border-gray-700/50 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30"
