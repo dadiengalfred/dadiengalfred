@@ -13,7 +13,7 @@ const Hero = () => {
     window.open('/assets/resume.pdf', '_blank');
   };
 
-  const words = ["Software Engineer", "Cyber Security Engineer", "Web3 Specialist", "OT/ICS Security Expert", "Product-Led Developer"];
+  const words = ["Software Engineer", "Web3 Specialist", "Product-Led Developer"];
 
   useEffect(() => {
     setIsVisible(true);
@@ -63,7 +63,7 @@ const Hero = () => {
             </h1>
 
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed max-w-lg opacity-0 animate-fade-in-up delay-700">
-              I bridge the gap between <span className="text-indigo-600 dark:text-indigo-400 font-semibold">complex code</span>, <span className="text-indigo-600 dark:text-indigo-400 font-semibold">robust cybersecurity</span>, and <span className="text-purple-600 dark:text-purple-400 font-semibold">strategic business goals</span>. As the founder of <span className="text-indigo-600 dark:text-indigo-400 font-bold">Xaiden Labs</span>, I architect scalable software solutions and secure critical OT/ICS environments that reduce operational risk and drive real business growth.
+              I bridge the gap between <span className="text-indigo-600 dark:text-indigo-400 font-semibold">complex code</span> and <span className="text-purple-600 dark:text-purple-400 font-semibold">strategic business goals</span>. As the founder of <span className="text-indigo-600 dark:text-indigo-400 font-bold">Xaiden Labs</span>, I architect scalable software solutions that reduce costs, optimize operational efficiency, and drive real business growth.
             </p>
 
 
@@ -90,12 +90,10 @@ const Hero = () => {
                 "Next.js",
                 "Laravel",
                 "TypeScript",
-                "OT/ICS Security",
+                "Solana",
                 "System Design",
                 "AWS",
-                "Splunk SIEM",
-                "Purdue Model",
-                "CrowdStrike EDR",
+                "CI/CD",
                 "Web3"
               ].map((skill, index) => (
                 <span
