@@ -1,8 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/cron/blog-bot",
-      "schedule": "0 6 * * *"
-    }
-  ]
-}
