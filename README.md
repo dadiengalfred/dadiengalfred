@@ -23,9 +23,33 @@
 
 <br />
 
-I build backend and blockchain systems that stay up when it matters — not demos. Founder of **Xaiden Labs**. Most of what I ship lives on **Solana**: risk engines, settlement layers, and infra that reads on-chain data and acts on it in real time, backed by real auth, real audit logs, and real error handling instead of happy-path code.
+<table>
+<tr>
+<td width="220" valign="top">
+  <img src="https://raw.githubusercontent.com/dadiengalfred/dadiengalfred/main/assets/portrait.jpg" width="200" style="border-radius:12px" alt="Dadieng Alfred Gabriel" />
+</td>
+<td valign="top">
 
-If a project below has a live link, it's deployed and working right now — not a screenshot.
+### 👋 About me
+
+I'm Alfred — a backend and blockchain engineer, and the founder of **Xaiden Labs**. I build systems that are still standing after the demo ends: real auth, real audit logs, real error handling, and a healthy assumption that someone, somewhere, is going to try to break what I ship.
+
+Most of what's below lives on **Solana** — risk engines that read on-chain data and act on it in real time, settlement layers with a public receipt for every outcome, and infrastructure that doesn't fall over when the market does. The rest is the kind of backend work that doesn't photograph well but is the actual job: queues, migrations, rate limits, and the three lines of validation that stop the one request nobody tested for.
+
+I don't ship a project until I'd trust it with my own money or my own server. That's the whole standard.
+
+</td>
+</tr>
+</table>
+
+<br />
+
+### 🔐 How I build
+
+- **Defense in depth, not a single lock.** Every input gets validated at the boundary — and again where it's used. A file upload gets its bytes inspected, not just its extension.
+- **Audit everything, trust nothing by default.** If an action matters, it's logged with who, when, and from where — before it's needed, not after.
+- **Deploy like it's already in production.** Rate limiting, IP-level abuse detection, and automatic lockouts aren't a "later" feature — they ship on day one.
+- **On-chain data is a source, not an oracle.** Anything built on Solana data gets stress-tested against the shock case, not just the happy path.
 
 <br />
 
@@ -99,6 +123,18 @@ If a project below has a live link, it's deployed and working right now — not 
 
 <br />
 
+### 🐍 Commit history, eating itself
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dadiengalfred/dadiengalfred/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dadiengalfred/dadiengalfred/output/github-snake.svg" />
+    <img alt="A snake eating through my GitHub contribution graph" src="https://raw.githubusercontent.com/dadiengalfred/dadiengalfred/output/github-snake.svg" width="100%" />
+  </picture>
+</p>
+
+<br />
+
 ### 📊 GitHub stats
 
 <p align="center">
@@ -110,8 +146,18 @@ If a project below has a live link, it's deployed and working right now — not 
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=dadiengalfred&hide_border=true&background=0c0d0e&ring=ff7a1a&fire=ff7a1a&currStreakLabel=ff7a1a&sideLabels=e4e4e7&dates=e4e4e7&currStreakNum=e4e4e7&sideNums=e4e4e7" alt="GitHub streak" />
 </p>
 
+<p align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=dadiengalfred&theme=onedark&no-frame=true&margin-w=8&row=1&column=6" alt="GitHub trophies" />
+</p>
+
 <br />
 
+### 🤝 Let's work together
+
+I'm open to backend, blockchain, and full-stack engineering roles — remote or on-site. If you're building something that needs to actually hold up under real traffic and real attackers, that's the conversation I want.
+
 <p align="center">
-  <em>Open to backend, blockchain and full-stack engineering roles — <a href="https://www.dadiengalfred.com/#contact">let's talk</a>.</em>
+  <a href="https://www.dadiengalfred.com/#contact"><img src="https://img.shields.io/badge/let's_talk-dadiengalfred.com%2Fcontact-FF7A1A?style=for-the-badge&logo=vercel&logoColor=white" alt="Contact" /></a>
 </p>
+
+<p align="center"><sub>Thanks for reading this far. Most people don't. 🫡</sub></p>
