@@ -47,12 +47,12 @@ My standard for shipping is simple: I don't release anything I wouldn't trust wi
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/dadiengalfred/Bastion">Bastion</a></h4>
-      Self-hosted alternative to cPanel/Plesk with 2FA, roles, a full audit log, one-click deploys, and managed databases, all on your own server.
+      <h4><a href="https://github.com/dadiengalfred/verdict">Verdict</a></h4>
+      Resolution layer for Solana prediction markets, with Pyth auto-settlement, bonded optimistic proposals, a staked jury for disputes, and a public receipt for every outcome.
       <br /><br />
       <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-      <img src="https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white" />
+      <img src="https://img.shields.io/badge/Anchor-512DA8?style=flat-square" />
+      <a href="https://verdict-protocol.pro"><img src="https://img.shields.io/badge/live-verdict--protocol.pro-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
     </td>
     <td width="50%" valign="top">
       <h4><a href="https://github.com/dadiengalfred/Keel">Keel</a></h4>
@@ -65,37 +65,38 @@ My standard for shipping is simple: I don't release anything I wouldn't trust wi
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/dadiengalfred/Nexus-Agent">Nexus-Agent</a></h4>
-      AI market-risk agent for Solana tokens. Detects price shocks, scores risk with deterministic rules, gathers on-chain evidence, writes a sourced investigation, and alerts over Telegram.
+      <h4><a href="https://github.com/dadiengalfred/WC-2026-HACKATHON">TxODDS World Cup Settlement</a> 🥉</h4>
+      <b>3rd place, TxODDS World Cup 2026 Hackathon.</b> Trustless P2P sports bets on Solana: funds lock in a PDA escrow and the program settles by calling TxODDS's on-chain proof verifier. No oracle, no admin, shipped as three apps on one contract.
       <br /><br />
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-      <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" />
-      <a href="https://nexus-agent-dadieng.vercel.app"><img src="https://img.shields.io/badge/live-nexus--agent-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
+      <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" />
+      <img src="https://img.shields.io/badge/Anchor-512DA8?style=flat-square" />
+      <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
     </td>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/dadiengalfred/Stratum">Stratum</a></h4>
-      Maps how a crash in one Solana token spreads through the wallets holding several at once, with live contagion tracking and every call checked an hour later against real prices.
+      <h4><a href="https://github.com/dadiengalfred/solana-intel-agent">SolanaIntelAgent</a> 🥈</h4>
+      <b>2nd place, OOBE x Ace Data Cloud Bounty.</b> Autonomous AI agent that discovers, analyses and inscribes Solana intelligence every 10 minutes, paying for each run through an on-chain x402 escrow on mainnet.
       <br /><br />
       <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
       <img src="https://img.shields.io/badge/Solana-9945FF?style=flat-square&logo=solana&logoColor=white" />
-      <a href="https://stratum-dadieng.vercel.app"><img src="https://img.shields.io/badge/live-stratum--dadieng.vercel.app-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
+      <a href="https://solana-intel-agent.vercel.app"><img src="https://img.shields.io/badge/live-solana--intel--agent-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/dadiengalfred/verdict">Verdict</a></h4>
-      Resolution layer for Solana prediction markets, with Pyth auto-settlement, bonded optimistic proposals, a staked jury for disputes, and a public receipt for every outcome.
+      <h4><a href="https://github.com/dadiengalfred/rift-relics">Rift Relics</a></h4>
+      Real-time card battler on Solana. Battles run on a MagicBlock Ephemeral Rollup with zero fees and no wallet pop-ups, and MagicBlock VRF reveals each victory card's rarity.
       <br /><br />
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-      <img src="https://img.shields.io/badge/Anchor-512DA8?style=flat-square" />
-      <a href="https://verdict-protocol.pro"><img src="https://img.shields.io/badge/live-verdict--protocol.pro-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
+      <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" />
+      <img src="https://img.shields.io/badge/MagicBlock-7F46F0?style=flat-square" />
+      <a href="https://rift-relics.vercel.app"><img src="https://img.shields.io/badge/play-rift--relics.vercel.app-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
     </td>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/dadiengalfred/faultline-incident-os">Faultline Incident OS</a></h4>
-      Incident command center for triage, on-call routing, and a live timeline for the moment something actually breaks in production.
+      <h4><a href="https://github.com/dadiengalfred/Bastion">Bastion</a></h4>
+      Self-hosted alternative to cPanel/Plesk with 2FA, roles, a full audit log, one-click deploys, and managed databases, all on your own server.
       <br /><br />
       <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-      <a href="https://faultline-incident-os.vercel.app"><img src="https://img.shields.io/badge/live-faultline--incident--os-FF7A1A?style=flat-square&logo=vercel&logoColor=white" /></a>
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
+      <img src="https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white" />
     </td>
   </tr>
 </table>
